@@ -471,7 +471,9 @@
       </div>
       <div class="frow">
         <div class="field"><label>Your name</label><input id="f-name" type="text" placeholder="Full name"></div>
+        <div class="field"><label>Your email</label><input id="f-email" type="email" placeholder="you@email.com"></div>
         <div class="field"><label>Company (optional)</label><input id="f-co" type="text" placeholder="Business name"></div>
+        <div class="field"><label>Phone / WhatsApp (optional)</label><input id="f-phone" type="text" placeholder="03xx xxxxxxx"></div>
         <div class="field"><label>Budget range</label>
           <select id="f-budget">
             <option value="">Not sure yet</option>
@@ -487,9 +489,10 @@
           <textarea id="f-msg" placeholder="Tell us a bit about what you want to build…"></textarea></div>
       </div>
       <div class="proj-actions">
-        <button class="btn btn-gold" id="send">Compose inquiry email →</button>
+        <button class="btn btn-gold" id="send">Email us your inquiry →</button>
         <span class="selnote" id="selnote">No services selected yet.</span>
       </div>
+      <div id="form-status" role="status" aria-live="polite" style="margin-top:14px;font-size:14px;display:none"></div>
     </div>
   </div>
 </section>
@@ -644,23 +647,31 @@ document.querySelectorAll('.svc .pick').forEach(function(btn){
   });
 });
 
-// ---- compose inquiry ----
-document.getElementById('send').addEventListener('click', function(){
-  var name=val('f-name'), co=val('f-co'), budget=val('f-budget'), time=val('f-time'), msg=val('f-msg');
+// ---- inquiry: open the visitor's email app pre-filled to CONTACT_EMAIL ----
+var _sendBtn = document.getElementById('send');
+var _statusEl = document.getElementById('form-status');
+function setStatus(msg, ok){ _statusEl.style.display='block'; _statusEl.style.color = ok ? 'var(--indigo-soft)' : '#ff8a8a'; _statusEl.innerHTML = msg; }
+
+_sendBtn.addEventListener('click', function(){
+  var name=val('f-name'), email=val('f-email'), phone=val('f-phone'), co=val('f-co'),
+      budget=val('f-budget'), time=val('f-time'), msg=val('f-msg');
   var svcs = selected.size ? Array.from(selected).join(', ') : 'Not specified';
+  if(!selected.size && !msg){ setStatus('Pick a service or add a few project details so we know how to help.', false); return; }
   var subject = 'Project inquiry — ' + (svcs.length>40 ? 'Finora Tech' : svcs);
   var body =
-    'Hi Finora Tech team,\n\n' +
-    'I\'d like to discuss a project.\n\n' +
+    'Hi Finora Tech team,\n\nI\'d like to discuss a project.\n\n' +
     'Services of interest: ' + svcs + '\n' +
     'Name: ' + (name||'—') + '\n' +
+    'Email: ' + (email||'—') + '\n' +
+    'Phone: ' + (phone||'—') + '\n' +
     'Company: ' + (co||'—') + '\n' +
     'Budget: ' + (budget||'Not sure yet') + '\n' +
     'Timeline: ' + (time||'Flexible') + '\n\n' +
     'Details:\n' + (msg||'—') + '\n';
   window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  setStatus('Opening your email app with the message ready — just press Send.', true);
 });
-function val(id){return (document.getElementById(id).value||'').trim();}
+function val(id){ var el=document.getElementById(id); return (el && el.value || '').trim(); }
 
 // ---- lightbox ----
 var lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
