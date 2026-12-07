@@ -273,7 +273,7 @@
       <div class="shotglow"></div>
       <div class="frame">
         <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
-        <img src="assets/finora-dashboard.png" alt="Finora Tech billing software — dashboard" onerror="var s=this.closest('.hero-shot'); if(s) s.style.display='none';">
+        <img src="assets/finora-dashboard.png" alt="Finora Tech billing software — dashboard" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.getAttribute('src').split('?')[0]+'?r='+Date.now();}else{var s=this.closest('.hero-shot'); if(s) s.style.display='none';}">
       </div>
       <div class="cap">Finora Tech — our flagship billing &amp; ledger software</div>
     </div>
@@ -339,11 +339,11 @@
       <div>
         <video src="assets/finora-demo.mp4" controls muted playsinline poster="assets/finora-dashboard.png"></video>
         <div class="gallery">
-          <img src="assets/finora-dashboard.png" alt="Dashboard" data-full="assets/finora-dashboard.png">
-          <img src="assets/finora-invoices.png" alt="Invoices" data-full="assets/finora-invoices.png">
-          <img src="assets/finora-editor.png" alt="Invoice editor" data-full="assets/finora-editor.png">
-          <img src="assets/finora-export.png" alt="Export" data-full="assets/finora-export.png">
-          <img src="assets/finora-print.png" alt="Printed invoice" data-full="assets/finora-print.png">
+          <img src="assets/finora-dashboard.png" alt="Dashboard" data-full="assets/finora-dashboard.png" onerror="galleryErr(this)">
+          <img src="assets/finora-invoices.png" alt="Invoices" data-full="assets/finora-invoices.png" onerror="galleryErr(this)">
+          <img src="assets/finora-editor.png" alt="Invoice editor" data-full="assets/finora-editor.png" onerror="galleryErr(this)">
+          <img src="assets/finora-export.png" alt="Export" data-full="assets/finora-export.png" onerror="galleryErr(this)">
+          <img src="assets/finora-print.png" alt="Printed invoice" data-full="assets/finora-print.png" onerror="galleryErr(this)">
         </div>
       </div>
       <div>
@@ -535,14 +535,22 @@ var PROJECTS = [
 var catColor = {biz:"var(--indigo)", web:"var(--gold)", auto:"#17c2c2"};
 
 var kindLabels = {biz:"Business Software", web:"Web", auto:"Automation"};
-// If a real image ever fails/stalls, fall back to the clean name cover (never a broken icon).
-function imgFallback(img){
+// Robust image loading: retry once (cache-bust), then degrade cleanly — never a broken icon.
+function imgRetry(img){
+  if(img.dataset.retried) return false;
+  img.dataset.retried = '1';
+  img.src = img.getAttribute('src').split('?')[0] + '?r=' + Date.now();
+  return true;
+}
+function imgFallback(img){              // project/hero cards -> fall back to name cover
+  if(imgRetry(img)) return;
   var thumb = img.closest('.thumb'); if(!thumb) return;
   var name = img.getAttribute('data-name') || img.alt || '';
   thumb.classList.add('gfx');
   thumb.style.background = 'linear-gradient(145deg,#12402c,#07130d)';
   thumb.innerHTML = '<div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">'+name+'</span>';
 }
+function galleryErr(img){ if(imgRetry(img)) return; img.style.display = 'none'; }  // gallery thumb -> hide
 function cardHTML(p){
   var thumb = p.img
     ? '<div class="thumb"><img src="'+p.img+'" alt="'+p.t+'" data-name="'+p.t+'" onerror="imgFallback(this)"></div>'
