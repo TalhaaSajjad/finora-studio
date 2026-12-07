@@ -135,8 +135,18 @@
   .card .thumb{aspect-ratio:16/10; position:relative; overflow:hidden; background:#0a0f1e}
   .card .thumb img{width:100%; height:100%; object-fit:cover; transition:transform .5s}
   .card:hover .thumb img{transform:scale(1.05)}
-  .card .thumb.gfx{display:grid; place-items:center}
-  .card .thumb.gfx .mono{font-family:'Fraunces',serif; font-size:3.2rem; opacity:.9}
+  .card .thumb.gfx{position:relative; overflow:hidden}
+  .card .thumb .gfx-tex{position:absolute; inset:0; opacity:.6;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size:15px 15px}
+  .card .thumb .gfx-sheen{position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(255,255,255,.07),transparent 42%)}
+  .card .thumb .gfx-mono{position:absolute; right:4px; bottom:-26px; font-family:'Fraunces',serif;
+    font-weight:600; font-size:7.6rem; line-height:1; opacity:.16; color:#fff; letter-spacing:-.03em}
+  .card .thumb .gfx-kind{position:absolute; left:16px; top:15px; font-size:10.5px; letter-spacing:.16em;
+    text-transform:uppercase; color:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.22);
+    padding:5px 11px; border-radius:999px}
+  .card .thumb .gfx-title{position:absolute; left:16px; bottom:15px; right:16px; font-family:'Fraunces',serif;
+    font-size:1.15rem; font-weight:600; color:#fff; opacity:.96; line-height:1.15}
   .card .body{padding:18px 18px 20px; display:flex; flex-direction:column; gap:9px; flex:1}
   .card .body h3{font-size:1.18rem; margin:0}
   .card .body p{color:var(--muted); font-size:.9rem; margin:0; flex:1}
@@ -390,25 +400,25 @@
     </div>
     <div class="work" style="margin-top:22px">
       <div class="card reveal"><span class="cat-accent" style="background:var(--indigo)"></span>
-        <div class="thumb gfx" style="background:linear-gradient(145deg,#141d3a,#0a0f1e)"><span class="mono" style="color:#8ea2ff">🍽️</span></div>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#12402c,#07130d)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-kind">Concept</span><span class="gfx-mono">R</span><span class="gfx-title">Restaurant POS &amp; KDS</span></div>
         <div class="body"><h3>Restaurant POS &amp; KDS</h3><p>Table orders, kitchen display screen, split bills and daily sales — a concept for restaurants &amp; cafés.</p>
           <div class="tags"><span>POS</span><span>Realtime</span><span>Printing</span></div>
           <div class="foot"><span class="badge concept">Concept</span></div></div>
       </div>
       <div class="card reveal"><span class="cat-accent" style="background:var(--gold)"></span>
-        <div class="thumb gfx" style="background:linear-gradient(145deg,#1a1630,#0a0f1e)"><span class="mono" style="color:#e3c892">🩺</span></div>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#0f3b3b,#07130d)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-kind">Concept</span><span class="gfx-mono">C</span><span class="gfx-title">Clinic Appointments &amp; Records</span></div>
         <div class="body"><h3>Clinic Appointments &amp; Records</h3><p>Patient records, appointment scheduling and reminders for small clinics — a concept design.</p>
           <div class="tags"><span>Scheduling</span><span>Records</span><span>Reminders</span></div>
           <div class="foot"><span class="badge concept">Concept</span></div></div>
       </div>
       <div class="card reveal"><span class="cat-accent" style="background:#3cc88c"></span>
-        <div class="thumb gfx" style="background:linear-gradient(145deg,#0f2436,#0a0f1e)"><span class="mono" style="color:#7fe6c0">🚚</span></div>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#153a22,#07130d)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-kind">Concept</span><span class="gfx-mono">F</span><span class="gfx-title">Fleet &amp; Delivery Tracking</span></div>
         <div class="body"><h3>Fleet &amp; Delivery Tracking</h3><p>Live driver locations, route history and delivery status dashboard — a logistics concept.</p>
           <div class="tags"><span>Dashboard</span><span>Maps</span><span>Live data</span></div>
           <div class="foot"><span class="badge concept">Concept</span></div></div>
       </div>
-      <div class="card reveal"><span class="cat-accent" style="background:#9678ff"></span>
-        <div class="thumb gfx" style="background:linear-gradient(145deg,#1d1736,#0a0f1e)"><span class="mono" style="color:#c9b4ff">📦</span></div>
+      <div class="card reveal"><span class="cat-accent" style="background:#17c2c2"></span>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#103b30,#07130d)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-kind">Concept</span><span class="gfx-mono">I</span><span class="gfx-title">Inventory &amp; Barcode Suite</span></div>
         <div class="body"><h3>Inventory &amp; Barcode Suite</h3><p>Stock levels, barcode scanning, purchase orders and low-stock alerts — a concept for wholesalers.</p>
           <div class="tags"><span>Barcode</span><span>Stock</span><span>Alerts</span></div>
           <div class="foot"><span class="badge concept">Concept</span></div></div>
@@ -469,7 +479,6 @@
       <div class="fcontact">
         <a href="#start">✦ Start a project</a>
         <a id="mail-link" href="#">✉ Email us</a>
-        <a href="https://github.com/TalhaaSajjad" target="_blank" rel="noopener">⌁ GitHub — TalhaaSajjad</a>
       </div>
     </div>
     <div class="fbase">
@@ -531,10 +540,16 @@ var PROJECTS = [
 
 var catColor = {biz:"var(--indigo)", web:"var(--gold)", auto:"#17c2c2"};
 
+var kindLabels = {biz:"Business Software", web:"Web", auto:"Automation"};
 function cardHTML(p){
   var thumb = p.img
     ? '<div class="thumb"><img src="'+p.img+'" alt="'+p.t+'"></div>'
-    : '<div class="thumb gfx" style="background:'+p.grad+'"><span class="mono" style="color:'+p.color+'">'+p.icon+'</span></div>';
+    : '<div class="thumb gfx" style="background:'+p.grad+'">'
+        + '<div class="gfx-tex"></div><div class="gfx-sheen"></div>'
+        + '<span class="gfx-kind">'+(kindLabels[p.c]||'')+'</span>'
+        + '<span class="gfx-mono">'+p.t.charAt(0)+'</span>'
+        + '<span class="gfx-title">'+p.t+'</span>'
+      + '</div>';
   var badge = p.badge==="live" ? '<span class="badge live">Live</span>'
             : p.badge==="commercial" ? '<span class="badge commercial">Client</span>' : '<span></span>';
   var link = p.link ? '<a class="link" href="'+p.link+'" target="_blank" rel="noopener">Visit ↗</a>' : '';
