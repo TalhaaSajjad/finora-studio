@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finora Tech — Software Studio</title>
+<meta name="description" content="Finora Tech is a software studio building custom business software, computer-vision & AI systems, cinematic web, and automation. Explore our work and start a project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070a12; --bg2:#0b1020; --panel:#0e1426; --panel2:#121a30;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --navy:#1b2a6b; --indigo:#5a74f0; --indigo-soft:#7f93f6;
+    --gold:#cdab6d; --gold-soft:#e3c892;
+    --ink:#eef1fb; --muted:#9aa3bd; --faint:#6b7493;
+    --maxw:1180px; --radius:16px;
+    --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,Arial,sans-serif; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif; font-weight:600; line-height:1.1; letter-spacing:-.01em}
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; display:block}
+  ::selection{background:var(--indigo); color:#fff}
+
+  /* ---------- background layers ---------- */
+  #stars{position:fixed; inset:0; z-index:0; pointer-events:none}
+  .aurora{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+  .aurora span{position:absolute; border-radius:50%; filter:blur(90px); opacity:.5}
+  .aurora .a1{width:620px;height:620px; left:-160px; top:-160px; background:radial-gradient(circle,#243b9e,transparent 65%)}
+  .aurora .a2{width:560px;height:560px; right:-140px; top:160px; background:radial-gradient(circle,#2b2370,transparent 65%)}
+  .aurora .a3{width:680px;height:680px; left:30%; bottom:-260px; background:radial-gradient(circle,#13306b,transparent 65%)}
+  .grain{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{position:relative; z-index:2; max-width:var(--maxw); margin:0 auto; padding:0 24px}
+
+  /* ---------- nav ---------- */
+  header.nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+    background:linear-gradient(to bottom,rgba(7,10,18,.9),rgba(7,10,18,.55));
+    border-bottom:1px solid var(--line)}
+  .navbar{display:flex; align-items:center; justify-content:space-between; height:68px}
+  .brand{display:flex; align-items:center; gap:12px; font-weight:600}
+  .logo{width:36px;height:36px; border-radius:9px; display:grid; place-items:center;
+    font-family:'Fraunces',serif; font-weight:700; color:var(--gold-soft);
+    background:linear-gradient(145deg,#1a2a63,#0c122b);
+    border:1px solid var(--line2); box-shadow:inset 0 0 0 1px rgba(205,171,109,.25)}
+  .wordmark{letter-spacing:.14em; font-size:14px; text-transform:uppercase; color:var(--ink)}
+  .wordmark b{color:var(--gold-soft); font-weight:600}
+  .navlinks{display:flex; align-items:center; gap:28px}
+  .navlinks a{color:var(--muted); font-size:14px; letter-spacing:.02em; transition:color .2s}
+  .navlinks a:hover{color:var(--ink)}
+  .btn{display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none;
+    font-family:inherit; font-size:14px; font-weight:600; border-radius:999px;
+    padding:11px 20px; transition:transform .15s ease, box-shadow .2s, background .2s; white-space:nowrap}
+  .btn-primary{background:linear-gradient(135deg,var(--indigo),#3f58d6); color:#fff;
+    box-shadow:0 10px 30px -10px rgba(90,116,240,.7)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),#b8964f); color:#15120a; box-shadow:0 10px 30px -12px rgba(205,171,109,.6)}
+  .btn-gold:hover{transform:translateY(-2px)}
+  .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line2)}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-soft)}
+  .hamb{display:none; background:none; border:1px solid var(--line2); color:var(--ink);
+    width:42px;height:40px; border-radius:10px; cursor:pointer; font-size:18px}
+
+  /* ---------- hero ---------- */
+  .bar{height:34px; background:#000; position:relative; z-index:2}
+  .hero{position:relative; z-index:2; padding:64px 0 54px; text-align:center}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:12.5px; letter-spacing:.3em;
+    text-transform:uppercase; color:var(--gold-soft); border:1px solid var(--line2);
+    padding:7px 16px; border-radius:999px; background:rgba(205,171,109,.06)}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold); box-shadow:0 0 10px var(--gold)}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.6rem); margin:26px auto 0; max-width:16ch}
+  .hero h1 em{font-style:italic; color:var(--gold-soft)}
+  .hero p.lead{color:var(--muted); font-size:clamp(1.02rem,2vw,1.22rem); max-width:62ch; margin:22px auto 0}
+  .hero .cta{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:34px}
+  .hero .cta .btn{padding:14px 26px; font-size:15px}
+  .scrollcue{margin-top:50px; color:var(--faint); font-size:12px; letter-spacing:.25em; text-transform:uppercase}
+
+  /* ---------- stat strip ---------- */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:18px}
+  .stat{background:var(--panel); padding:22px 18px; text-align:center}
+  .stat b{display:block; font-family:'Fraunces',serif; font-size:1.8rem; color:var(--ink)}
+  .stat span{font-size:12.5px; color:var(--muted); letter-spacing:.04em}
+
+  /* ---------- section shell ---------- */
+  section.block{position:relative; z-index:2; padding:84px 0}
+  .shead{max-width:60ch}
+  .kicker{font-size:12.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--indigo-soft); font-weight:600}
+  .shead h2{font-size:clamp(1.9rem,4vw,3rem); margin:14px 0 0}
+  .shead p{color:var(--muted); margin:14px 0 0; font-size:1.05rem}
+
+  /* ---------- services ---------- */
+  .svc-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:38px}
+  .svc{position:relative; background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:var(--radius); padding:26px; overflow:hidden;
+    transition:transform .2s, border-color .2s}
+  .svc:hover{transform:translateY(-4px); border-color:var(--line2)}
+  .svc .num{font-family:'Fraunces',serif; font-size:.95rem; color:var(--gold-soft); opacity:.8}
+  .svc h3{font-size:1.5rem; margin:8px 0 10px}
+  .svc p{color:var(--muted); font-size:.98rem; margin:0 0 16px}
+  .svc .chips{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px}
+  .svc .chips span{font-size:11.5px; color:var(--faint); border:1px solid var(--line); border-radius:999px; padding:4px 10px}
+  .svc .pick{font-size:13px; font-weight:600; color:var(--indigo-soft); background:none; border:none; cursor:pointer; padding:0; display:inline-flex; gap:7px; align-items:center}
+  .svc .pick:hover{color:var(--gold-soft)}
+  .svc .glow{position:absolute; width:200px;height:200px; right:-60px; top:-60px; border-radius:50%;
+    background:radial-gradient(circle,rgba(90,116,240,.25),transparent 65%); pointer-events:none}
+
+  /* ---------- filter + work grid ---------- */
+  .filter{display:flex; gap:10px; flex-wrap:wrap; margin-top:34px}
+  .filter button{background:transparent; color:var(--muted); border:1px solid var(--line2);
+    border-radius:999px; padding:9px 18px; font-family:inherit; font-size:13.5px; cursor:pointer; transition:all .18s}
+  .filter button:hover{color:var(--ink)}
+  .filter button.active{background:var(--ink); color:#0a0d16; border-color:var(--ink); font-weight:600}
+  .work{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px}
+  .card{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column; transition:transform .2s, border-color .2s, box-shadow .25s}
+  .card:hover{transform:translateY(-5px); border-color:var(--line2); box-shadow:var(--shadow)}
+  .card .thumb{aspect-ratio:16/10; position:relative; overflow:hidden; background:#0a0f1e}
+  .card .thumb img{width:100%; height:100%; object-fit:cover; transition:transform .5s}
+  .card:hover .thumb img{transform:scale(1.05)}
+  .card .thumb.gfx{display:grid; place-items:center}
+  .card .thumb.gfx .mono{font-family:'Fraunces',serif; font-size:3.2rem; opacity:.9}
+  .card .body{padding:18px 18px 20px; display:flex; flex-direction:column; gap:9px; flex:1}
+  .card .body h3{font-size:1.18rem; margin:0}
+  .card .body p{color:var(--muted); font-size:.9rem; margin:0; flex:1}
+  .card .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
+  .card .tags span{font-size:10.5px; color:var(--faint); border:1px solid var(--line); border-radius:6px; padding:3px 8px; letter-spacing:.02em}
+  .card .foot{display:flex; align-items:center; justify-content:space-between; margin-top:6px}
+  .badge{font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:6px; font-weight:600}
+  .badge.live{color:#8ef0c0; background:rgba(60,200,140,.12); border:1px solid rgba(60,200,140,.3)}
+  .badge.commercial{color:var(--gold-soft); background:rgba(205,171,109,.1); border:1px solid rgba(205,171,109,.3)}
+  .badge.concept{color:#c9b4ff; background:rgba(150,120,255,.12); border:1px solid rgba(150,120,255,.3)}
+  .card .link{font-size:13px; font-weight:600; color:var(--indigo-soft)}
+  .card .link:hover{color:var(--gold-soft)}
+  .cat-accent{position:absolute; top:0; left:0; height:3px; width:100%}
+
+  /* ---------- flagship spotlight ---------- */
+  .spot{display:grid; grid-template-columns:1.05fr .95fr; gap:30px; align-items:center;
+    background:linear-gradient(160deg,#101830,#0a0f1e); border:1px solid var(--line2);
+    border-radius:22px; padding:30px; margin-top:34px; overflow:hidden}
+  .spot video, .spot .shot{width:100%; border-radius:12px; border:1px solid var(--line2); background:#000}
+  .spot .tag{color:var(--gold-soft); letter-spacing:.2em; text-transform:uppercase; font-size:12px}
+  .spot h3{font-size:2rem; margin:10px 0 0}
+  .spot p{color:var(--muted); margin:14px 0 0}
+  .spot ul{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:9px}
+  .spot li{display:flex; gap:10px; font-size:.95rem; color:var(--ink)}
+  .spot li::before{content:"◆"; color:var(--gold); font-size:.8rem; margin-top:3px}
+  .gallery{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
+  .gallery img{width:84px; height:56px; object-fit:cover; border-radius:7px; border:1px solid var(--line2); cursor:pointer; transition:transform .2s, border-color .2s}
+  .gallery img:hover{transform:translateY(-3px); border-color:var(--gold)}
+
+  /* ---------- concepts note ---------- */
+  .note{display:flex; gap:12px; align-items:flex-start; background:rgba(150,120,255,.07);
+    border:1px solid rgba(150,120,255,.25); border-radius:12px; padding:14px 18px; margin-top:22px; color:#cfc6f2; font-size:.92rem}
+
+  /* ---------- start a project ---------- */
+  .project{background:linear-gradient(160deg,#101733,#0a0f1e); border:1px solid var(--line2);
+    border-radius:22px; padding:34px; margin-top:34px}
+  .picker{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px}
+  .pchip{cursor:pointer; user-select:none; border:1px solid var(--line2); border-radius:999px;
+    padding:10px 18px; font-size:14px; color:var(--muted); transition:all .18s; background:transparent}
+  .pchip:hover{color:var(--ink)}
+  .pchip.on{background:linear-gradient(135deg,var(--indigo),#3f58d6); color:#fff; border-color:transparent; box-shadow:0 8px 24px -10px rgba(90,116,240,.7)}
+  .frow{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px}
+  .field label{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-bottom:7px}
+  .field input,.field select,.field textarea{width:100%; background:#0a1020; border:1px solid var(--line2);
+    border-radius:10px; color:var(--ink); font-family:inherit; font-size:14px; padding:12px 14px; outline:none; transition:border-color .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--indigo)}
+  .field textarea{resize:vertical; min-height:92px}
+  .field.full{grid-column:1/-1}
+  .proj-actions{display:flex; gap:12px; align-items:center; margin-top:22px; flex-wrap:wrap}
+  .selnote{color:var(--faint); font-size:13px}
+
+  /* ---------- footer ---------- */
+  footer{position:relative; z-index:2; border-top:1px solid var(--line); margin-top:40px; padding:54px 0 40px}
+  .fgrid{display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; align-items:flex-start}
+  .fgrid h3{font-size:1.5rem; margin:0}
+  .fgrid p{color:var(--muted); max-width:44ch; margin:10px 0 0; font-size:.95rem}
+  .fcontact{display:flex; flex-direction:column; gap:10px}
+  .fcontact a{color:var(--muted); font-size:.95rem; display:inline-flex; gap:9px; align-items:center}
+  .fcontact a:hover{color:var(--gold-soft)}
+  .fbase{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:40px; padding-top:22px; border-top:1px solid var(--line); color:var(--faint); font-size:12.5px}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed; inset:0; z-index:100; background:rgba(3,5,10,.92); display:none; align-items:center; justify-content:center; padding:30px}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw; max-height:88vh; border-radius:10px; border:1px solid var(--line2)}
+  .lb .x{position:absolute; top:22px; right:26px; color:#fff; font-size:30px; cursor:pointer; opacity:.8}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1; transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .work{grid-template-columns:repeat(2,1fr)}
+    .spot{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:680px){
+    .navlinks{display:none}
+    .hamb{display:block}
+    .svc-grid{grid-template-columns:1fr}
+    .work{grid-template-columns:1fr}
+    .frow{grid-template-columns:1fr}
+    .bar{height:22px}
+    .mobile-open .navlinks{display:flex; position:absolute; top:68px; left:0; right:0; flex-direction:column;
+      gap:0; background:#0a0f1e; border-bottom:1px solid var(--line); padding:8px 24px 18px}
+    .mobile-open .navlinks a{padding:12px 0; border-bottom:1px solid var(--line)}
+    .mobile-open .navlinks .btn{margin-top:12px; justify-content:center}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grain"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap navbar">
+    <a class="brand" href="#top">
+      <span class="logo">F</span>
+      <span class="wordmark"><b>Finora</b> Tech</span>
+    </a>
+    <nav class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#concepts">Concepts</a>
+      <a href="#start">Contact</a>
+      <a href="#start" class="btn btn-gold">Start a project</a>
+    </nav>
+    <button class="hamb" id="hamb" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<a id="top"></a>
+<div class="bar"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow reveal"><span class="dot"></span> Software Studio · Building since day one</span>
+    <h1 class="reveal">We build the software that <em>runs</em> your business.</h1>
+    <p class="lead reveal">Finora Tech is a software studio crafting custom business systems, computer-vision &amp; AI,
+      cinematic web, and automation — shipped end-to-end, offline-first or in the cloud, and built to last.</p>
+    <div class="cta reveal">
+      <a href="#work" class="btn btn-primary">Explore our work →</a>
+      <a href="#start" class="btn btn-ghost">Start a project</a>
+    </div>
+    <div class="scrollcue reveal">Scroll to explore</div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b>15+</b><span>Projects shipped</span></div>
+      <div class="stat"><b>4</b><span>Disciplines</span></div>
+      <div class="stat"><b>Offline&nbsp;+&nbsp;Cloud</b><span>Deployment ready</span></div>
+      <div class="stat"><b>End-to-end</b><span>Design → delivery</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">What we do</div>
+      <h2>Services built around your need.</h2>
+      <p>Pick what fits — each one maps to a real capability we've shipped. Tap “Add to inquiry” and tell us about your project below.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><div class="glow"></div>
+        <div class="num">01</div><h3>Custom Business Software</h3>
+        <p>Billing, POS, ledgers, inventory and receivables — desktop or web, offline-first, built for real shops and offices.</p>
+        <div class="chips"><span>Invoicing &amp; GST</span><span>Ledger &amp; receivables</span><span>POS</span><span>Inventory</span></div>
+        <button class="pick" data-svc="Custom Business Software">+ Add to inquiry</button>
+      </div>
+      <div class="svc reveal"><div class="glow"></div>
+        <div class="num">02</div><h3>Computer Vision &amp; AI</h3>
+        <p>Object detection, PPE/safety surveillance, model training pipelines, dataset engineering and model hosting.</p>
+        <div class="chips"><span>Detection</span><span>Model training</span><span>Surveillance</span><span>Data pipelines</span></div>
+        <button class="pick" data-svc="Computer Vision & AI">+ Add to inquiry</button>
+      </div>
+      <div class="svc reveal"><div class="glow"></div>
+        <div class="num">03</div><h3>Web Design &amp; Development</h3>
+        <p>Cinematic marketing sites, storefronts, dashboards and landing pages — fast, responsive and memorable.</p>
+        <div class="chips"><span>Marketing sites</span><span>Storefronts</span><span>Dashboards</span><span>Landing pages</span></div>
+        <button class="pick" data-svc="Web Design & Development">+ Add to inquiry</button>
+      </div>
+      <div class="svc reveal"><div class="glow"></div>
+        <div class="num">04</div><h3>Automation &amp; Tools</h3>
+        <p>WhatsApp reminders, bots, scrapers, video pipelines and desktop utilities that remove manual, repetitive work.</p>
+        <div class="chips"><span>Messaging bots</span><span>Scrapers</span><span>Video tooling</span><span>Desktop apps</span></div>
+        <button class="pick" data-svc="Automation & Tools">+ Add to inquiry</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAGSHIP SPOTLIGHT -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Flagship product</div>
+      <h2>Finora Tech — Billing &amp; Ledger</h2>
+    </div>
+    <div class="spot reveal">
+      <div>
+        <video src="assets/finora-demo.mp4" controls muted playsinline poster="assets/finora-dashboard.png"></video>
+        <div class="gallery">
+          <img src="assets/finora-dashboard.png" alt="Dashboard" data-full="assets/finora-dashboard.png">
+          <img src="assets/finora-invoices.png" alt="Invoices" data-full="assets/finora-invoices.png">
+          <img src="assets/finora-editor.png" alt="Invoice editor" data-full="assets/finora-editor.png">
+          <img src="assets/finora-export.png" alt="Export" data-full="assets/finora-export.png">
+          <img src="assets/finora-print.png" alt="Printed invoice" data-full="assets/finora-print.png">
+        </div>
+      </div>
+      <div>
+        <div class="tag">Offline Windows app · PySide6 · SQLite</div>
+        <h3>Invoicing that runs the whole counter.</h3>
+        <p>A complete offline billing &amp; receivables system for a retail/trading business — no internet needed. Shipped to a real client under the Finora Tech brand.</p>
+        <ul>
+          <li>GST invoices with one-click print &amp; PDF</li>
+          <li>Full customer ledger with running balances</li>
+          <li>Credit-limit tracking &amp; overdue alerts</li>
+          <li>Export any data to Excel/CSV or PDF — portability &amp; backup</li>
+          <li>Installs once, runs entirely on the shop's own PC</li>
+        </ul>
+        <div style="margin-top:22px"><span class="badge commercial">Client / Commercial</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="block" id="work" style="padding-top:40px">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Selected work</div>
+      <h2>Things we've built &amp; shipped.</h2>
+      <p>A cross-section of delivered projects across our four disciplines. Most repositories are private — access available on request.</p>
+    </div>
+    <div class="filter reveal">
+      <button class="active" data-f="all">All</button>
+      <button data-f="biz">Business Software</button>
+      <button data-f="ai">AI &amp; Vision</button>
+      <button data-f="web">Web</button>
+      <button data-f="auto">Automation</button>
+    </div>
+    <div class="work" id="workgrid"><!-- injected --></div>
+  </div>
+</section>
+
+<!-- CONCEPTS -->
+<section class="block" id="concepts" style="padding-top:20px">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Concepts &amp; capabilities</div>
+      <h2>Where we can take you next.</h2>
+      <p>Concept pieces that show our range and the kinds of systems we can build.</p>
+    </div>
+    <div class="note reveal">
+      <span>ⓘ</span>
+      <span><b>Illustrative concepts, not client deliveries.</b> These are sample ideas showing the kind of work Finora Tech can take on — they are not past client projects.</span>
+    </div>
+    <div class="work" style="margin-top:22px">
+      <div class="card reveal"><span class="cat-accent" style="background:var(--indigo)"></span>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#141d3a,#0a0f1e)"><span class="mono" style="color:#8ea2ff">🍽️</span></div>
+        <div class="body"><h3>Restaurant POS &amp; KDS</h3><p>Table orders, kitchen display screen, split bills and daily sales — a concept for restaurants &amp; cafés.</p>
+          <div class="tags"><span>POS</span><span>Realtime</span><span>Printing</span></div>
+          <div class="foot"><span class="badge concept">Concept</span></div></div>
+      </div>
+      <div class="card reveal"><span class="cat-accent" style="background:var(--gold)"></span>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#1a1630,#0a0f1e)"><span class="mono" style="color:#e3c892">🩺</span></div>
+        <div class="body"><h3>Clinic Appointments &amp; Records</h3><p>Patient records, appointment scheduling and reminders for small clinics — a concept design.</p>
+          <div class="tags"><span>Scheduling</span><span>Records</span><span>Reminders</span></div>
+          <div class="foot"><span class="badge concept">Concept</span></div></div>
+      </div>
+      <div class="card reveal"><span class="cat-accent" style="background:#3cc88c"></span>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#0f2436,#0a0f1e)"><span class="mono" style="color:#7fe6c0">🚚</span></div>
+        <div class="body"><h3>Fleet &amp; Delivery Tracking</h3><p>Live driver locations, route history and delivery status dashboard — a logistics concept.</p>
+          <div class="tags"><span>Dashboard</span><span>Maps</span><span>Live data</span></div>
+          <div class="foot"><span class="badge concept">Concept</span></div></div>
+      </div>
+      <div class="card reveal"><span class="cat-accent" style="background:#9678ff"></span>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#1d1736,#0a0f1e)"><span class="mono" style="color:#c9b4ff">📦</span></div>
+        <div class="body"><h3>Inventory &amp; Barcode Suite</h3><p>Stock levels, barcode scanning, purchase orders and low-stock alerts — a concept for wholesalers.</p>
+          <div class="tags"><span>Barcode</span><span>Stock</span><span>Alerts</span></div>
+          <div class="foot"><span class="badge concept">Concept</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- START A PROJECT -->
+<section class="block" id="start" style="padding-top:20px">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div class="kicker">Start a project</div>
+      <h2>Tell us what you need.</h2>
+      <p>Select the services that fit, add a few details, and we'll get back to you. No obligation.</p>
+    </div>
+    <div class="project reveal">
+      <label style="font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint)">I'm interested in</label>
+      <div class="picker" id="picker">
+        <div class="pchip" data-svc="Custom Business Software">Custom Business Software</div>
+        <div class="pchip" data-svc="Computer Vision & AI">Computer Vision &amp; AI</div>
+        <div class="pchip" data-svc="Web Design & Development">Web Design &amp; Development</div>
+        <div class="pchip" data-svc="Automation & Tools">Automation &amp; Tools</div>
+        <div class="pchip" data-svc="Something else">Something else</div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Your name</label><input id="f-name" type="text" placeholder="Full name"></div>
+        <div class="field"><label>Company (optional)</label><input id="f-co" type="text" placeholder="Business name"></div>
+        <div class="field"><label>Budget range</label>
+          <select id="f-budget">
+            <option value="">Not sure yet</option>
+            <option>Under $500</option><option>$500 – $1,500</option>
+            <option>$1,500 – $5,000</option><option>$5,000+</option>
+          </select></div>
+        <div class="field"><label>Timeline</label>
+          <select id="f-time">
+            <option value="">Flexible</option>
+            <option>ASAP</option><option>2–4 weeks</option><option>1–3 months</option><option>Just exploring</option>
+          </select></div>
+        <div class="field full"><label>Project details</label>
+          <textarea id="f-msg" placeholder="Tell us a bit about what you want to build…"></textarea></div>
+      </div>
+      <div class="proj-actions">
+        <button class="btn btn-gold" id="send">Compose inquiry email →</button>
+        <span class="selnote" id="selnote">No services selected yet.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3 class="serif">Let's build something that lasts.</h3>
+        <p>Finora Tech partners with businesses to design, build and ship software end-to-end — from a single tool to a full system.</p>
+      </div>
+      <div class="fcontact">
+        <a href="#start">✦ Start a project</a>
+        <a id="mail-link" href="#">✉ Email us</a>
+        <a href="https://github.com/TalhaaSajjad" target="_blank" rel="noopener">⌁ GitHub — TalhaaSajjad</a>
+      </div>
+    </div>
+    <div class="fbase">
+      <span>© <span id="yr"></span> Finora Tech · Software Studio</span>
+      <span>Designed &amp; built in-house · Powered by Finora</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><span class="x" id="lbx">✕</span><img id="lbimg" src="" alt=""></div>
+
+<script>
+// ---- config ----
+var CONTACT_EMAIL = "talhabinsajjad1234@gmail.com";
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('mail-link').href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Project inquiry — Finora Tech");
+
+// ---- projects data ----
+var PROJECTS = [
+  {t:"Finora Tech — Billing & Ledger", c:"biz", img:"assets/finora-dashboard.png",
+   d:"Offline Windows billing, ledger & receivables software shipped to a retail client. GST invoices, customer ledger, alerts, Excel/PDF export.",
+   tags:["Python","PySide6","SQLite"], badge:"commercial"},
+  {t:"GymFlow", c:"biz", icon:"🏋️", grad:"linear-gradient(145deg,#15213f,#0a0f1e)", color:"#8ea2ff",
+   d:"Gym membership manager with automated WhatsApp fee reminders — members, plans, dues and messaging in one app.",
+   tags:["Node.js","WhatsApp API","Flutter"], badge:"commercial"},
+  {t:"TDev Admin", c:"biz", icon:"🎮", grad:"linear-gradient(145deg,#1a1836,#0a0f1e)", color:"#c9b4ff",
+   d:"Management console for a gaming-center business — sessions, billing and daily operations.",
+   tags:["Web","Dashboard"], badge:""},
+  {t:"Invoice Generator", c:"biz", icon:"🧾", grad:"linear-gradient(145deg,#14203a,#0a0f1e)", color:"#9fb2ff",
+   d:"Lightweight invoicing tool for quick, clean invoices and records.",
+   tags:["Desktop","PDF"], badge:""},
+
+  {t:"Nexa Model Hosting", c:"ai", icon:"🧠", grad:"linear-gradient(145deg,#101d3a,#0a0f1e)", color:"#8ea2ff",
+   d:"Serving and hosting computer-vision models for real-time inference across camera feeds.",
+   tags:["CV","Inference","Serving"], badge:""},
+  {t:"PPE Safety Surveillance", c:"ai", icon:"🦺", grad:"linear-gradient(145deg,#16210f,#0a0f1e)", color:"#cfe38f",
+   d:"Real-time PPE / safety-gear detection on CCTV streams with violation logging and export.",
+   tags:["YOLO","RTSP","Realtime"], badge:""},
+  {t:"Dataset & Training Pipeline", c:"ai", icon:"⚙️", grad:"linear-gradient(145deg,#0f2436,#0a0f1e)", color:"#7fe6c0",
+   d:"End-to-end CV data workflow: sorting, de-dup, cleaning, CVAT annotation QA, augmentation and YOLO/YOLOX training.",
+   tags:["PyTorch","YOLOX","CVAT"], badge:"", link:"https://github.com/TalhaaSajjad/dataset-engineering-training-pipeline"},
+  {t:"CCTV Frame Inspector", c:"ai", icon:"🎞️", grad:"linear-gradient(145deg,#141d3a,#0a0f1e)", color:"#9fb2ff",
+   d:"Desktop tool for frame-by-frame video inspection, timeline scrub and frame export — plus frames→video.",
+   tags:["OpenCV","CustomTkinter"], badge:""},
+  {t:"Annotation Checker", c:"ai", icon:"✅", grad:"linear-gradient(145deg,#101d3a,#0a0f1e)", color:"#8ef0c0",
+   d:"Annotation validation / QA utility to catch labelling errors before training.",
+   tags:["QA","Datasets"], badge:""},
+
+  {t:"Rerun Thrift", c:"web", icon:"🧥", grad:"linear-gradient(145deg,#241226,#0a0f1e)", color:"#f0b8d8",
+   d:"Cinematic thrift/vintage storefront — animated film-grain canvas, one-of-one product rack, live drop countdown.",
+   tags:["HTML/Canvas","Zero-dep"], badge:"live", link:"https://talhaasajjad.github.io/rerun-thrift/"},
+  {t:"TDev Cinematic Ad", c:"web", icon:"🎬", grad:"linear-gradient(145deg,#1a1230,#0a0f1e)", color:"#d8b8ff",
+   d:"Self-playing 18s cinematic brand spot — particle field, self-typing editor, kinetic type, logo reveal.",
+   tags:["Canvas","Motion"], badge:"live", link:"https://talhaasajjad.github.io/tdev-cinematic-ad/"},
+  {t:"Hotel Website", c:"web", icon:"🏨", grad:"linear-gradient(145deg,#14203a,#0a0f1e)", color:"#9fb2ff",
+   d:"Hospitality marketing site — rooms, amenities and bookings with a clean, warm design.",
+   tags:["Web","Responsive"], badge:""},
+  {t:"Portfolio Site", c:"web", icon:"💼", grad:"linear-gradient(145deg,#101d3a,#0a0f1e)", color:"#8ea2ff",
+   d:"Filterable, themed personal portfolio showcasing engineering work.",
+   tags:["HTML/CSS","GitHub Pages"], badge:"live", link:"https://talhaasajjad.github.io/portfolio/"},
+
+  {t:"Auto-Motion Clipper", c:"auto", icon:"✂️", grad:"linear-gradient(145deg,#0f2436,#0a0f1e)", color:"#7fe6c0",
+   d:"Turns long streams/VODs into ready-to-post vertical clips with facecam framing, captions and titles.",
+   tags:["FFmpeg","Vision","Captions"], badge:""},
+  {t:"YT Downloader", c:"auto", icon:"⬇️", grad:"linear-gradient(145deg,#241414,#0a0f1e)", color:"#f0a8a8",
+   d:"Bundled desktop downloader (yt-dlp + ffmpeg) with a clean GUI — one-click video/audio saving.",
+   tags:["Python","yt-dlp"], badge:""},
+  {t:"Auto Keyboard Clicker", c:"auto", icon:"⌨️", grad:"linear-gradient(145deg,#141d3a,#0a0f1e)", color:"#9fb2ff",
+   d:"Automation utility for scheduled keypresses and repetitive input tasks.",
+   tags:["Automation","Desktop"], badge:""}
+];
+
+var catColor = {biz:"var(--indigo)", ai:"#3cc88c", web:"var(--gold)", auto:"#9678ff"};
+
+function cardHTML(p){
+  var thumb = p.img
+    ? '<div class="thumb"><img src="'+p.img+'" alt="'+p.t+'"></div>'
+    : '<div class="thumb gfx" style="background:'+p.grad+'"><span class="mono" style="color:'+p.color+'">'+p.icon+'</span></div>';
+  var badge = p.badge==="live" ? '<span class="badge live">Live</span>'
+            : p.badge==="commercial" ? '<span class="badge commercial">Client</span>' : '<span></span>';
+  var link = p.link ? '<a class="link" href="'+p.link+'" target="_blank" rel="noopener">Visit ↗</a>' : '';
+  return '<div class="card reveal" data-c="'+p.c+'"><span class="cat-accent" style="background:'+catColor[p.c]+'"></span>'
+    + thumb
+    + '<div class="body"><h3>'+p.t+'</h3><p>'+p.d+'</p>'
+    + '<div class="tags">'+p.tags.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'
+    + '<div class="foot">'+badge+link+'</div></div></div>';
+}
+
+var grid = document.getElementById('workgrid');
+grid.innerHTML = PROJECTS.map(cardHTML).join('');
+
+// filter
+document.querySelectorAll('.filter button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.filter button').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    var f = b.dataset.f;
+    document.querySelectorAll('#workgrid .card').forEach(function(c){
+      c.style.display = (f==='all' || c.dataset.c===f) ? '' : 'none';
+    });
+  });
+});
+
+// ---- service selection sync ----
+var selected = new Set();
+function renderSel(){
+  document.querySelectorAll('.pchip').forEach(function(ch){
+    ch.classList.toggle('on', selected.has(ch.dataset.svc));
+  });
+  var note = document.getElementById('selnote');
+  note.textContent = selected.size ? ('Selected: ' + Array.from(selected).join(', ')) : 'No services selected yet.';
+}
+document.querySelectorAll('.pchip').forEach(function(ch){
+  ch.addEventListener('click', function(){
+    var s = ch.dataset.svc;
+    selected.has(s) ? selected.delete(s) : selected.add(s);
+    renderSel();
+  });
+});
+document.querySelectorAll('.svc .pick').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    selected.add(btn.dataset.svc); renderSel();
+    document.getElementById('start').scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// ---- compose inquiry ----
+document.getElementById('send').addEventListener('click', function(){
+  var name=val('f-name'), co=val('f-co'), budget=val('f-budget'), time=val('f-time'), msg=val('f-msg');
+  var svcs = selected.size ? Array.from(selected).join(', ') : 'Not specified';
+  var subject = 'Project inquiry — ' + (svcs.length>40 ? 'Finora Tech' : svcs);
+  var body =
+    'Hi Finora Tech team,\n\n' +
+    'I\'d like to discuss a project.\n\n' +
+    'Services of interest: ' + svcs + '\n' +
+    'Name: ' + (name||'—') + '\n' +
+    'Company: ' + (co||'—') + '\n' +
+    'Budget: ' + (budget||'Not sure yet') + '\n' +
+    'Timeline: ' + (time||'Flexible') + '\n\n' +
+    'Details:\n' + (msg||'—') + '\n';
+  window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+function val(id){return (document.getElementById(id).value||'').trim();}
+
+// ---- lightbox ----
+var lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
+document.querySelectorAll('.gallery img').forEach(function(im){
+  im.addEventListener('click', function(){ lbimg.src=im.dataset.full; lb.classList.add('open'); });
+});
+document.getElementById('lbx').addEventListener('click', function(){lb.classList.remove('open')});
+lb.addEventListener('click', function(e){ if(e.target===lb) lb.classList.remove('open'); });
+
+// ---- mobile nav ----
+document.getElementById('hamb').addEventListener('click', function(){
+  document.body.classList.toggle('mobile-open');
+});
+document.querySelectorAll('.navlinks a').forEach(function(a){
+  a.addEventListener('click', function(){ document.body.classList.remove('mobile-open'); });
+});
+
+// ---- reveal on scroll ----
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12});
+function observeReveals(){ document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el)}); }
+observeReveals();
+
+// ---- starfield canvas ----
+(function(){
+  var c=document.getElementById('stars'), x=c.getContext('2d'), w,h,stars,DPR=Math.min(window.devicePixelRatio||1,2);
+  function resize(){ w=c.width=innerWidth*DPR; h=c.height=innerHeight*DPR; c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px';
+    var n=Math.min(130, Math.floor(innerWidth/11));
+    stars=[]; for(var i=0;i<n;i++){ stars.push({x:Math.random()*w,y:Math.random()*h,z:Math.random()*.8+.2,s:Math.random()*1.4+.3}); }
+  }
+  function tick(){
+    x.clearRect(0,0,w,h);
+    for(var i=0;i<stars.length;i++){ var st=stars[i];
+      st.y += st.z*0.25*DPR; if(st.y>h){ st.y=0; st.x=Math.random()*w; }
+      x.globalAlpha = st.z*0.7;
+      x.fillStyle = i%7===0 ? 'rgba(205,171,109,.9)' : 'rgba(170,190,255,.9)';
+      x.beginPath(); x.arc(st.x,st.y,st.s*DPR,0,6.283); x.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  resize(); tick(); addEventListener('resize', resize);
+})();
+</script>
+</body>
+</html>
