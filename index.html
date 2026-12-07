@@ -431,6 +431,7 @@
       <div class="kicker">Start a project</div>
       <h2>Tell us what you need.</h2>
       <p>Select the services that fit, add a few details, and we'll get back to you. No obligation.</p>
+      <p style="margin-top:10px; font-size:14px; color:var(--muted)">Prefer to talk directly? Email <a id="mail-link2" href="#" style="color:var(--indigo-soft)">finora.technologies1@gmail.com</a> or WhatsApp <a id="wa-link2" href="#" target="_blank" rel="noopener" style="color:var(--indigo-soft)">+92 327 2002981</a>.</p>
     </div>
     <div class="project reveal">
       <label style="font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint)">I'm interested in</label>
@@ -475,7 +476,9 @@
       </div>
       <div class="fcontact">
         <a href="#start">Start a project</a>
-        <a id="mail-link" href="#">Email us</a>
+        <a id="mail-link" href="#">finora.technologies1@gmail.com</a>
+        <a id="wa-link" href="#" target="_blank" rel="noopener">WhatsApp · +92 327 2002981</a>
+        <a id="tel-link" href="#">Call · 0327 2002981</a>
       </div>
     </div>
     <div class="fbase">
@@ -489,9 +492,14 @@
 
 <script>
 // ---- config ----
-var CONTACT_EMAIL = "talhabinsajjad1234@gmail.com";
+var CONTACT_EMAIL = "finora.technologies1@gmail.com";
+var CONTACT_PHONE_INTL = "923272002981"; // +92 327 2002981
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.getElementById('mail-link').href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Project inquiry — Finora Tech");
+document.getElementById('wa-link').href = "https://wa.me/" + CONTACT_PHONE_INTL + "?text=" + encodeURIComponent("Hi Finora Tech, I'd like to discuss a project.");
+document.getElementById('tel-link').href = "tel:+" + CONTACT_PHONE_INTL;
+var _m2=document.getElementById('mail-link2'); if(_m2) _m2.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Project inquiry — Finora Tech");
+var _w2=document.getElementById('wa-link2'); if(_w2) _w2.href = "https://wa.me/" + CONTACT_PHONE_INTL + "?text=" + encodeURIComponent("Hi Finora Tech, I'd like to discuss a project.");
 
 // ---- projects data ----
 var PROJECTS = [
