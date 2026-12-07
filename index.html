@@ -273,7 +273,7 @@
       <div class="shotglow"></div>
       <div class="frame">
         <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
-        <img src="assets/finora-dashboard.png" alt="Finora Tech billing software — dashboard">
+        <img src="assets/finora-dashboard.png" alt="Finora Tech billing software — dashboard" onerror="var s=this.closest('.hero-shot'); if(s) s.style.display='none';">
       </div>
       <div class="cap">Finora Tech — our flagship billing &amp; ledger software</div>
     </div>
@@ -482,7 +482,7 @@
   </div>
 </footer>
 
-<div class="lb" id="lb"><span class="x" id="lbx">✕</span><img id="lbimg" src="" alt=""></div>
+<div class="lb" id="lb"><span class="x" id="lbx">✕</span><img id="lbimg" alt=""></div>
 
 <script>
 // ---- config ----
@@ -535,9 +535,17 @@ var PROJECTS = [
 var catColor = {biz:"var(--indigo)", web:"var(--gold)", auto:"#17c2c2"};
 
 var kindLabels = {biz:"Business Software", web:"Web", auto:"Automation"};
+// If a real image ever fails/stalls, fall back to the clean name cover (never a broken icon).
+function imgFallback(img){
+  var thumb = img.closest('.thumb'); if(!thumb) return;
+  var name = img.getAttribute('data-name') || img.alt || '';
+  thumb.classList.add('gfx');
+  thumb.style.background = 'linear-gradient(145deg,#12402c,#07130d)';
+  thumb.innerHTML = '<div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">'+name+'</span>';
+}
 function cardHTML(p){
   var thumb = p.img
-    ? '<div class="thumb"><img src="'+p.img+'" alt="'+p.t+'"></div>'
+    ? '<div class="thumb"><img src="'+p.img+'" alt="'+p.t+'" data-name="'+p.t+'" onerror="imgFallback(this)"></div>'
     : '<div class="thumb gfx" style="background:'+p.grad+'">'
         + '<div class="gfx-tex"></div><div class="gfx-sheen"></div>'
         + '<span class="gfx-name">'+p.t+'</span>'
