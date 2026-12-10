@@ -87,6 +87,9 @@
     box-shadow:0 44px 100px -34px rgba(0,0,0,.85), 0 0 0 1px rgba(31,192,138,.1)}
   .hero-shot .chrome{display:flex; gap:7px; padding:11px 14px; background:#0c1d15; border-bottom:1px solid var(--line)}
   .hero-shot .chrome i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .hero-shot .chrome b{flex:1; text-align:center; margin-right:50px; color:var(--muted); font-size:12px; font-weight:500; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hero-shot + .hero-shot{margin-top:56px}
+  .hero-shot .demo-cta{margin-top:14px}
   .hero-shot img{width:100%; display:block}
   .hero-shot .cap{text-align:center; color:var(--faint); font-size:12px; letter-spacing:.18em; text-transform:uppercase; margin-top:16px}
 
@@ -302,10 +305,19 @@
     <div class="hero-shot reveal">
       <div class="shotglow"></div>
       <div class="frame">
-        <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
+        <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><b>Finora Tech — Billing &amp; Ledger</b></div>
         <img src="assets/finora-dashboard.png" alt="Finora Tech billing software — dashboard" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.getAttribute('src').split('?')[0]+'?r='+Date.now();}else{var s=this.closest('.hero-shot'); if(s) s.style.display='none';}">
       </div>
       <div class="cap">Finora Tech — our flagship billing &amp; ledger software</div>
+    </div>
+    <div class="hero-shot reveal">
+      <div class="shotglow"></div>
+      <div class="frame">
+        <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><b>Finora Billing — Retail, POS &amp; FBR</b></div>
+        <a href="https://finora-billing-demo-testing.vercel.app/" target="_blank" rel="noopener" aria-label="Open the Finora Billing live demo"><img src="assets/finora-billing-dashboard.png" alt="Finora Billing retail, POS and FBR software — dashboard" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.getAttribute('src').split('?')[0]+'?r='+Date.now();}else{var s=this.closest('.hero-shot'); if(s) s.style.display='none';}"></a>
+      </div>
+      <div class="cap">Finora Billing — retail, POS, franchises &amp; FBR digital invoicing</div>
+      <div class="demo-cta"><a href="https://finora-billing-demo-testing.vercel.app/" target="_blank" rel="noopener" class="btn btn-ghost">Try the live demo ↗</a></div>
     </div>
   </div>
 </section>
