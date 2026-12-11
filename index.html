@@ -5,217 +5,256 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finora Tech — Software Studio</title>
 <meta name="description" content="Finora Tech is a software studio building custom business software, custom-designed mobile & desktop apps, cinematic web, and automation. Explore our work and start a project.">
+<meta name="theme-color" content="#0b0706">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Theme: "Ember" — warm black, molten coral and peach light, film grain and drifting embers. */
   :root{
-    --bg:#06100c; --bg2:#081a13; --panel:#0b1a14; --panel2:#0f2419;
-    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
-    --navy:#0e3b2a; --indigo:#1fc08a; --indigo-soft:#49e0a8;
-    --gold:#d8c38a; --gold-soft:#ecdba7;
-    --ink:#eaf5ef; --muted:#93a79c; --faint:#64786d;
-    --maxw:1180px; --radius:16px;
-    --shadow:0 24px 60px -24px rgba(0,0,0,.75);
+    --bg:#0b0706; --bg2:#120b09; --panel:#140d0b; --panel2:#1c120f;
+    --line:rgba(255,220,200,.08); --line2:rgba(255,220,200,.16);
+    --ember:#ff6a3d; --ember2:#ff8a4c; --peach:#ffc08a; --cream:#ffe9d8;
+    --ink:#f8eee7; --muted:#b9a399; --faint:#7f6b62;
+    --hot:linear-gradient(120deg,#ff5a36,#ff8a4c 45%,#ffc08a);
+    --maxw:1180px; --radius:18px;
+    --shadow:0 30px 70px -28px rgba(0,0,0,.85);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:'Inter',system-ui,Arial,sans-serif; line-height:1.6;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  }
-  h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif; font-weight:600; line-height:1.1; letter-spacing:-.01em}
+  html{scroll-behavior:smooth; scroll-padding-top:80px}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+  h1,h2,h3,.serif{font-family:'Syne','Inter',sans-serif; font-weight:700; line-height:1.05; letter-spacing:-.02em}
   a{color:inherit; text-decoration:none}
   img{max-width:100%; display:block}
-  ::selection{background:var(--indigo); color:#fff}
+  ::selection{background:var(--ember); color:#1a0904}
+  .grad{background:var(--hot); -webkit-background-clip:text; background-clip:text; color:transparent}
 
-  /* ---------- background layers ---------- */
-  #stars{position:fixed; inset:0; z-index:0; pointer-events:none}
-  .aurora{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
-  .aurora span{position:absolute; border-radius:50%; filter:blur(90px); opacity:.5}
-  .aurora .a1{width:620px;height:620px; left:-160px; top:-160px; background:radial-gradient(circle,#13795180,transparent 65%)}
-  .aurora .a2{width:560px;height:560px; right:-140px; top:160px; background:radial-gradient(circle,#0e6b6380,transparent 65%)}
-  .aurora .a3{width:680px;height:680px; left:30%; bottom:-260px; background:radial-gradient(circle,#0d5a3e80,transparent 65%)}
-  .grain{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.04;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* ---------- cinematic background ---------- */
+  #embers{position:fixed; inset:0; z-index:0; pointer-events:none}
+  .leaks{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+  .leaks span{position:absolute; border-radius:50%; filter:blur(100px); mix-blend-mode:screen}
+  .leaks .l1{width:640px;height:640px; left:-180px; top:-200px; background:radial-gradient(circle,#ff5a3666,transparent 65%); animation:leak1 22s ease-in-out infinite alternate}
+  .leaks .l2{width:560px;height:560px; right:-160px; top:20vh; background:radial-gradient(circle,#ff9a4c4d,transparent 65%); animation:leak2 26s ease-in-out infinite alternate}
+  .leaks .l3{width:720px;height:720px; left:25%; bottom:-340px; background:radial-gradient(circle,#c2361f55,transparent 65%); animation:leak3 30s ease-in-out infinite alternate}
+  .grain{position:fixed; inset:-50%; z-index:1; pointer-events:none; opacity:.06; animation:grain .8s steps(4) infinite;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .vignette{position:fixed; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6))}
+  .progress{position:fixed; top:0; left:0; height:2px; width:100%; z-index:60; background:var(--hot); transform-origin:left; transform:scaleX(0); box-shadow:0 0 12px var(--ember)}
   .wrap{position:relative; z-index:2; max-width:var(--maxw); margin:0 auto; padding:0 24px}
 
+  /* ---------- intro: curtain + title card ---------- */
+  .intro{position:fixed; inset:0; z-index:300; pointer-events:none}
+  .intro .half{position:absolute; left:0; right:0; height:50.5%; background:#050303; transition:transform 1s cubic-bezier(.77,0,.18,1)}
+  .intro .top{top:0}.intro .bot{bottom:0}
+  .intro .word{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(28px,6vw,64px); letter-spacing:.35em; color:var(--cream); transition:opacity .5s}
+  .intro .word span{display:inline-block; opacity:0; filter:blur(14px); animation:letter .7s cubic-bezier(.2,.8,.2,1) forwards}
+  .intro .word i{font-style:normal; color:var(--ember)}
+  .intro.open .top{transform:translateY(-100%)}.intro.open .bot{transform:translateY(100%)}.intro.open .word{opacity:0}
+
   /* ---------- nav ---------- */
-  header.nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
-    background:linear-gradient(to bottom,rgba(7,10,18,.9),rgba(7,10,18,.55));
-    border-bottom:1px solid var(--line)}
+  header.nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(16px); background:linear-gradient(to bottom,rgba(11,7,6,.92),rgba(11,7,6,.6)); border-bottom:1px solid var(--line)}
   .navbar{display:flex; align-items:center; justify-content:space-between; height:68px}
   .brand{display:flex; align-items:center; gap:12px; font-weight:600}
-  .logo{height:42px; width:auto; display:grid; place-items:center}
+  .logo{height:42px; width:auto; display:grid; place-items:center; filter:drop-shadow(0 0 14px rgba(255,106,61,.45))}
   .logo svg{height:42px; width:auto; display:block}
   .wordmark{letter-spacing:.14em; font-size:14px; text-transform:uppercase; color:var(--ink)}
-  .wordmark b{color:var(--gold-soft); font-weight:600}
+  .wordmark b{color:var(--peach); font-weight:700}
   .navlinks{display:flex; align-items:center; gap:28px}
-  .navlinks a{color:var(--muted); font-size:14px; letter-spacing:.02em; transition:color .2s}
-  .navlinks a:hover{color:var(--ink)}
-  .btn{display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none;
-    font-family:inherit; font-size:14px; font-weight:600; border-radius:999px;
-    padding:11px 20px; transition:transform .15s ease, box-shadow .2s, background .2s; white-space:nowrap}
-  .btn-primary{background:linear-gradient(135deg,var(--indigo),#0f9c6e); color:#042018;
-    box-shadow:0 10px 30px -10px rgba(31,192,138,.6)}
-  .btn-primary:hover{transform:translateY(-2px)}
-  .btn-gold{background:linear-gradient(135deg,var(--gold),#b8964f); color:#15120a; box-shadow:0 10px 30px -12px rgba(205,171,109,.6)}
-  .btn-gold:hover{transform:translateY(-2px)}
-  .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line2)}
-  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-soft)}
-  .hamb{display:none; background:none; border:1px solid var(--line2); color:var(--ink);
-    width:42px;height:40px; border-radius:10px; cursor:pointer; font-size:18px}
+  .navlinks a{color:var(--muted); font-size:14px; letter-spacing:.02em; transition:color .2s; position:relative}
+  .navlinks a:not(.btn)::after{content:""; position:absolute; left:0; right:0; bottom:-6px; height:2px; background:var(--hot); transform:scaleX(0); transform-origin:left; transition:transform .3s}
+  .navlinks a.btn{color:#1d0a04}
+  .navlinks a:not(.btn):hover{color:var(--ink)}.navlinks a:not(.btn):hover::after{transform:scaleX(1)}
+  .btn{position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none; font-family:inherit; font-size:14px; font-weight:600; border-radius:999px; padding:11px 20px; transition:transform .2s ease, box-shadow .25s, background .2s, color .2s; white-space:nowrap}
+  .btn::after{content:""; position:absolute; inset:0; background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%); transform:translateX(-130%); transition:transform .75s}
+  .btn:hover::after{transform:translateX(130%)}
+  .btn-primary,.btn-gold{background:var(--hot); color:#1d0a04; box-shadow:0 12px 34px -12px rgba(255,106,61,.8), 0 0 0 1px rgba(255,170,120,.35) inset}
+  .btn-primary:hover,.btn-gold:hover{transform:translateY(-2px); box-shadow:0 18px 44px -10px rgba(255,106,61,.95), 0 0 0 1px rgba(255,200,160,.6) inset}
+  .btn-ghost{background:rgba(255,255,255,.02); color:var(--ink); border:1px solid var(--line2)}
+  .btn-ghost:hover{border-color:var(--ember); color:var(--peach); transform:translateY(-2px); box-shadow:0 0 28px -8px rgba(255,106,61,.6)}
+  .hamb{display:none; background:none; border:1px solid var(--line2); color:var(--ink); width:42px;height:40px; border-radius:10px; cursor:pointer; font-size:18px}
 
   /* ---------- hero ---------- */
-  .bar{height:34px; background:#000; position:relative; z-index:2}
-  .hero{position:relative; z-index:2; padding:64px 0 54px; text-align:center}
-  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:12.5px; letter-spacing:.3em;
-    text-transform:uppercase; color:var(--gold-soft); border:1px solid var(--line2);
-    padding:7px 16px; border-radius:999px; background:rgba(205,171,109,.06)}
-  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold); box-shadow:0 0 10px var(--gold)}
-  .hero h1{font-size:clamp(2.4rem,6vw,4.6rem); margin:26px auto 0; max-width:16ch}
-  .hero h1 em{font-style:italic; color:var(--gold-soft)}
-  .hero p.lead{color:var(--muted); font-size:clamp(1.02rem,2vw,1.22rem); max-width:62ch; margin:22px auto 0}
+  .hero{position:relative; z-index:2; padding:84px 0 54px; text-align:center; --mx:50%; --my:30%}
+  .hero::before{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(600px circle at var(--mx) var(--my),rgba(255,120,70,.14),transparent 60%); transition:background .1s}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:12.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--peach); border:1px solid var(--line2); padding:7px 16px; border-radius:999px; background:rgba(255,106,61,.07)}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--ember); box-shadow:0 0 12px var(--ember); animation:blink 1.6s ease-in-out infinite}
+  .hero h1{font-size:clamp(2.6rem,7vw,5.4rem); margin:28px auto 0; max-width:15ch; font-weight:800}
+  .hero h1 .w{display:inline-block; opacity:0; filter:blur(14px); transform:translateY(.45em) scale(1.04)}
+  .go .hero h1 .w{animation:wordin 1s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i) * 85ms)}
+  .hero h1 em{font-style:normal; background:linear-gradient(90deg,#ff5a36,#ffc08a,#ff5a36); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 40px rgba(255,106,61,.35)}
+  .go .hero h1 em.w{animation:wordin 1s cubic-bezier(.2,.8,.2,1) forwards, shine 4s linear infinite; animation-delay:calc(var(--i) * 85ms), 1.2s}
+  .hero .seq{opacity:0; transform:translateY(16px)}
+  .go .hero .seq{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:var(--d)}
+  .hero p.lead{color:var(--muted); font-size:clamp(1.02rem,2vw,1.22rem); max-width:62ch; margin:24px auto 0}
   .hero .cta{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:34px}
   .hero .cta .btn{padding:14px 26px; font-size:15px}
-  .scrollcue{margin-top:50px; color:var(--faint); font-size:12px; letter-spacing:.25em; text-transform:uppercase}
-  .hero-shot{max-width:900px; margin:52px auto 0; position:relative}
-  .hero-shot .shotglow{position:absolute; left:8%; right:8%; top:-30px; height:220px; z-index:-1;
-    background:radial-gradient(ellipse at center top,rgba(31,192,138,.3),transparent 70%); filter:blur(34px)}
-  .hero-shot .frame{border:1px solid var(--line2); border-radius:14px; overflow:hidden; background:#0a1611;
-    box-shadow:0 44px 100px -34px rgba(0,0,0,.85), 0 0 0 1px rgba(31,192,138,.1)}
-  .hero-shot .chrome{display:flex; gap:7px; padding:11px 14px; background:#0c1d15; border-bottom:1px solid var(--line)}
-  .hero-shot .chrome i{width:11px;height:11px;border-radius:50%;display:inline-block}
-  .hero-shot .chrome b{flex:1; text-align:center; margin-right:50px; color:var(--muted); font-size:12px; font-weight:500; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .hero-shot + .hero-shot{margin-top:56px}
-  .hero-shot .demo-cta{margin-top:14px}
+  .hero-shot{max-width:920px; margin:64px auto 0; position:relative; perspective:1400px}
+  .hero-shot .tilt{transform:rotateX(var(--rx,16deg)) scale(var(--sc,.94)); transform-origin:50% 100%; transition:transform .1s linear; will-change:transform}
+  .hero-shot .shotglow{position:absolute; left:6%; right:6%; top:-40px; height:260px; z-index:-1; background:radial-gradient(ellipse at center top,rgba(255,106,61,.38),transparent 70%); filter:blur(40px)}
+  .hero-shot .frame{border:1px solid var(--line2); border-radius:14px; overflow:hidden; background:#140c0a; box-shadow:0 50px 110px -34px rgba(0,0,0,.9), 0 0 0 1px rgba(255,106,61,.14), 0 0 80px -30px rgba(255,106,61,.5)}
+  .chrome{display:flex; gap:7px; padding:11px 14px; background:#1a100d; border-bottom:1px solid var(--line)}
+  .chrome i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .chrome b{flex:1; text-align:center; margin-right:50px; color:var(--muted); font-size:12px; font-weight:500; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .hero-shot img{width:100%; display:block}
-  .hero-shot .cap{text-align:center; color:var(--faint); font-size:12px; letter-spacing:.18em; text-transform:uppercase; margin-top:16px}
+  .hero-shot .cap{text-align:center; color:var(--faint); font-size:12px; letter-spacing:.18em; text-transform:uppercase; margin-top:18px}
+  .hero-shot .demo-cta{margin-top:14px}
+
+  /* ---------- marquee ---------- */
+  .marquee{position:relative; z-index:2; overflow:hidden; border-block:1px solid var(--line); background:rgba(255,106,61,.04); padding:18px 0; margin-top:30px; -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee .track{display:flex; gap:48px; width:max-content; animation:marq 38s linear infinite}
+  .marquee span{font-family:'Syne',sans-serif; font-weight:700; font-size:clamp(1.2rem,2.4vw,1.7rem); white-space:nowrap; color:transparent; -webkit-text-stroke:1px rgba(255,200,170,.45)}
+  .marquee span.f{color:var(--cream); -webkit-text-stroke:0}
+  .marquee span.s{color:var(--ember); -webkit-text-stroke:0}
 
   /* ---------- stat strip ---------- */
-  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
-    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:18px}
-  .stat{background:var(--panel); padding:22px 18px; text-align:center}
-  .stat b{display:block; font-family:'Fraunces',serif; font-size:1.8rem; color:var(--ink)}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:18px}
+  .stat{background:var(--panel); padding:24px 18px; text-align:center}
+  .stat b{display:block; font-family:'Syne',sans-serif; font-weight:800; font-size:1.9rem; background:var(--hot); -webkit-background-clip:text; background-clip:text; color:transparent}
   .stat span{font-size:12.5px; color:var(--muted); letter-spacing:.04em}
 
   /* ---------- section shell ---------- */
-  section.block{position:relative; z-index:2; padding:84px 0}
-  .shead{max-width:60ch}
-  .kicker{font-size:12.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--indigo-soft); font-weight:600}
-  .shead h2{font-size:clamp(1.9rem,4vw,3rem); margin:14px 0 0}
+  section.block{position:relative; z-index:2; padding:90px 0}
+  .shead{max-width:62ch}
+  .kicker{font-size:12.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--ember2); font-weight:600; display:inline-flex; align-items:center; gap:10px}
+  .kicker::before{content:""; width:28px; height:1px; background:var(--hot)}
+  .shead h2{font-size:clamp(2rem,4.4vw,3.3rem); margin:14px 0 0}
+  .shead h2.reveal{letter-spacing:.08em; filter:blur(12px); transform:translateY(24px)}
+  .shead h2.reveal.in{letter-spacing:-.02em; filter:none; transform:none; transition:letter-spacing 1.4s cubic-bezier(.2,.8,.2,1), filter 1s ease, transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s}
   .shead p{color:var(--muted); margin:14px 0 0; font-size:1.05rem}
 
   /* ---------- services ---------- */
-  .svc-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:38px}
-  .svc{position:relative; background:linear-gradient(180deg,var(--panel2),var(--panel));
-    border:1px solid var(--line); border-radius:var(--radius); padding:26px; overflow:hidden;
-    transition:transform .2s, border-color .2s}
-  .svc:hover{transform:translateY(-4px); border-color:var(--line2)}
-  .svc .num{font-family:'Fraunces',serif; font-size:.95rem; color:var(--gold-soft); opacity:.8}
-  .svc h3{font-size:1.5rem; margin:8px 0 10px}
+  .svc-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:40px}
+  .svc{position:relative; background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:var(--radius); padding:28px; overflow:hidden; transition:border-color .3s, box-shadow .3s}
+  .svc:hover{border-color:rgba(255,106,61,.4); box-shadow:0 0 50px -18px rgba(255,106,61,.5)}
+  .svc .num{font-family:'Syne',sans-serif; font-weight:800; font-size:2.4rem; line-height:1; color:transparent; -webkit-text-stroke:1px rgba(255,150,100,.55)}
+  .svc h3{font-size:1.5rem; margin:12px 0 10px}
   .svc p{color:var(--muted); font-size:.98rem; margin:0 0 16px}
   .svc .chips{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px}
-  .svc .chips span{font-size:11.5px; color:var(--faint); border:1px solid var(--line); border-radius:999px; padding:4px 10px}
-  .svc .pick{font-size:13px; font-weight:600; color:var(--indigo-soft); background:none; border:none; cursor:pointer; padding:0; display:inline-flex; gap:7px; align-items:center}
-  .svc .pick:hover{color:var(--gold-soft)}
-  .svc .glow{position:absolute; width:200px;height:200px; right:-60px; top:-60px; border-radius:50%;
-    background:radial-gradient(circle,rgba(90,116,240,.25),transparent 65%); pointer-events:none}
+  .svc .chips span{font-size:11.5px; color:var(--muted); border:1px solid var(--line2); border-radius:999px; padding:4px 10px}
+  .svc .pick{font-size:13px; font-weight:600; color:var(--ember2); background:none; border:none; cursor:pointer; padding:0; display:inline-flex; gap:7px; align-items:center; font-family:inherit}
+  .svc .pick:hover{color:var(--peach)}
+  .svc .glow{position:absolute; width:240px;height:240px; right:-80px; top:-80px; border-radius:50%; background:radial-gradient(circle,rgba(255,106,61,.28),transparent 65%); pointer-events:none; transition:transform .6s}
+  .svc:hover .glow{transform:scale(1.5)}
+
+  /* ---------- tilt cards (shared) ---------- */
+  .tiltable{transform:perspective(900px) rotateX(var(--tx,0)) rotateY(var(--ty,0)) translateY(var(--lift,0)); transition:transform .25s ease, border-color .3s, box-shadow .3s}
+  .tiltable::before{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:3; background:radial-gradient(400px circle at var(--gx,50%) var(--gy,0%),rgba(255,160,110,.16),transparent 45%); opacity:0; transition:opacity .3s}
+  .tiltable:hover::before{opacity:1}
 
   /* ---------- filter + work grid ---------- */
   .filter{display:flex; gap:10px; flex-wrap:wrap; margin-top:34px}
-  .filter button{background:transparent; color:var(--muted); border:1px solid var(--line2);
-    border-radius:999px; padding:9px 18px; font-family:inherit; font-size:13.5px; cursor:pointer; transition:all .18s}
-  .filter button:hover{color:var(--ink)}
-  .filter button.active{background:var(--ink); color:#0a0d16; border-color:var(--ink); font-weight:600}
-  .work{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:28px}
-  .card{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
-    overflow:hidden; display:flex; flex-direction:column; transition:transform .2s, border-color .2s, box-shadow .25s}
-  .card:hover{transform:translateY(-5px); border-color:var(--line2); box-shadow:var(--shadow)}
-  .card .thumb{aspect-ratio:16/10; position:relative; overflow:hidden; background:#0a0f1e}
-  .card .thumb img{width:100%; height:100%; object-fit:cover; transition:transform .5s}
-  .card:hover .thumb img{transform:scale(1.05)}
-  .card .thumb.gfx{position:relative; overflow:hidden; display:grid; place-items:center; padding:22px; text-align:center}
-  .card .thumb .gfx-tex{position:absolute; inset:0; opacity:.5;
-    background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size:16px 16px}
-  .card .thumb .gfx-sheen{position:absolute; inset:0;
-    background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 45%)}
-  .card .thumb .gfx-name{position:relative; z-index:1; font-family:'Fraunces',serif; font-weight:600;
-    font-size:1.75rem; line-height:1.14; color:#fff; letter-spacing:-.01em; text-shadow:0 2px 22px rgba(0,0,0,.45)}
+  .filter button{background:transparent; color:var(--muted); border:1px solid var(--line2); border-radius:999px; padding:9px 18px; font-family:inherit; font-size:13.5px; cursor:pointer; transition:all .2s}
+  .filter button:hover{color:var(--ink); border-color:var(--ember)}
+  .filter button.active{background:var(--hot); color:#1d0a04; border-color:transparent; font-weight:700; box-shadow:0 8px 26px -10px rgba(255,106,61,.8)}
+  .work{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:28px}
+  .card{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column}
+  .card:hover{--lift:-6px; border-color:rgba(255,106,61,.38); box-shadow:var(--shadow), 0 0 50px -20px rgba(255,106,61,.55)}
+  .card .thumb{aspect-ratio:16/10; position:relative; overflow:hidden; background:#140c0a}
+  .card .thumb img{width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .8s cubic-bezier(.2,.8,.2,1), filter .5s; filter:saturate(.9)}
+  .card:hover .thumb img{transform:scale(1.07); filter:saturate(1.1)}
+  .card .thumb::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(11,7,6,.7))}
+  .card .thumb.gfx{display:grid; place-items:center; padding:22px; text-align:center}
+  .card .thumb .gfx-tex{position:absolute; inset:0; opacity:.5; background-image:radial-gradient(rgba(255,220,200,.08) 1px, transparent 1px); background-size:16px 16px}
+  .card .thumb .gfx-sheen{position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 45%)}
+  .card .thumb .gfx-name{position:relative; z-index:1; font-family:'Syne',sans-serif; font-weight:800; font-size:1.65rem; line-height:1.1; color:#fff; letter-spacing:-.01em; text-shadow:0 2px 22px rgba(0,0,0,.5)}
   .card .body{padding:18px 18px 20px; display:flex; flex-direction:column; gap:9px; flex:1}
-  .card .body h3{font-size:1.18rem; margin:0}
+  .card .body h3{font-size:1.15rem; margin:0}
   .card .body p{color:var(--muted); font-size:.9rem; margin:0; flex:1}
   .card .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
-  .card .tags span{font-size:10.5px; color:var(--faint); border:1px solid var(--line); border-radius:6px; padding:3px 8px; letter-spacing:.02em}
+  .card .tags span{font-size:10.5px; color:var(--muted); border:1px solid var(--line2); border-radius:6px; padding:3px 8px; letter-spacing:.02em}
   .card .foot{display:flex; align-items:center; justify-content:space-between; margin-top:6px}
-  .badge{font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:6px; font-weight:600}
-  .badge.live{color:#8ef0c0; background:rgba(60,200,140,.12); border:1px solid rgba(60,200,140,.3)}
-  .badge.commercial{color:var(--gold-soft); background:rgba(216,195,138,.1); border:1px solid rgba(216,195,138,.3)}
-  .badge.concept{color:#7fe3dd; background:rgba(23,194,194,.14); border:1px solid rgba(23,194,194,.32)}
-  .card .link{font-size:13px; font-weight:600; color:var(--indigo-soft)}
-  .card .link:hover{color:var(--gold-soft)}
-  .cat-accent{position:absolute; top:0; left:0; height:3px; width:100%}
+  .badge{font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:6px; font-weight:700}
+  .badge.live{color:#ffd2b8; background:rgba(255,106,61,.16); border:1px solid rgba(255,106,61,.45); box-shadow:0 0 16px -4px rgba(255,106,61,.6)}
+  .badge.commercial{color:var(--cream); background:rgba(255,233,216,.08); border:1px solid rgba(255,233,216,.25)}
+  .badge.concept{color:#ffc08a; background:rgba(255,192,138,.1); border:1px solid rgba(255,192,138,.3)}
+  .card .link{font-size:13px; font-weight:600; color:var(--ember2)}
+  .card .link:hover{color:var(--peach)}
+  .cat-accent{position:absolute; top:0; left:0; height:3px; width:100%; z-index:2}
+  .card.new{border-color:rgba(255,106,61,.35)}
+  .card.new .ribbon{position:absolute; z-index:4; top:14px; left:14px; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:5px 10px; border-radius:6px; background:var(--hot); color:#1d0a04; box-shadow:0 6px 20px -6px rgba(255,106,61,.9)}
 
-  /* ---------- flagship spotlight ---------- */
-  .spot{display:grid; grid-template-columns:1.05fr .95fr; gap:30px; align-items:center;
-    background:linear-gradient(160deg,#0e241a,#07130d); border:1px solid var(--line2);
-    border-radius:22px; padding:30px; margin-top:34px; overflow:hidden}
-  .spot video, .spot .shot{width:100%; aspect-ratio:16/10; object-fit:contain; border-radius:12px;
-    border:1px solid var(--line2);
-    background:radial-gradient(ellipse at 50% 38%, #12402c, #07160f);
-    box-shadow:inset 0 0 60px -20px rgba(31,192,138,.35)}
-  .spot .tag{color:var(--gold-soft); letter-spacing:.2em; text-transform:uppercase; font-size:12px}
+  /* ---------- spotlight (flagship + gym) ---------- */
+  .spot{display:grid; grid-template-columns:1.05fr .95fr; gap:32px; align-items:center; background:linear-gradient(160deg,#1f120e,#0d0807); border:1px solid var(--line2); border-radius:24px; padding:32px; margin-top:36px; overflow:hidden; position:relative}
+  .spot::after{content:""; position:absolute; width:420px; height:420px; right:-140px; bottom:-180px; background:radial-gradient(circle,rgba(255,106,61,.22),transparent 65%); pointer-events:none}
+  .spot video, .spot .shot{width:100%; aspect-ratio:16/10; object-fit:contain; border-radius:12px; border:1px solid var(--line2); background:radial-gradient(ellipse at 50% 38%,#2a1610,#0d0706); box-shadow:inset 0 0 60px -20px rgba(255,106,61,.35)}
+  .spot .tag{color:var(--peach); letter-spacing:.2em; text-transform:uppercase; font-size:12px}
   .spot h3{font-size:2rem; margin:10px 0 0}
   .spot p{color:var(--muted); margin:14px 0 0}
   .spot ul{list-style:none; padding:0; margin:18px 0 0; display:grid; gap:9px}
   .spot li{display:flex; gap:10px; font-size:.95rem; color:var(--ink)}
-  .spot li::before{content:"–"; color:var(--gold); font-weight:600; margin-top:1px}
+  .spot li::before{content:""; flex:none; width:7px; height:7px; margin-top:9px; border-radius:50%; background:var(--ember); box-shadow:0 0 10px var(--ember)}
   .gallery{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
-  .gallery img{width:84px; height:56px; object-fit:cover; border-radius:7px; border:1px solid var(--line2); cursor:pointer; transition:transform .2s, border-color .2s}
-  .gallery img:hover{transform:translateY(-3px); border-color:var(--gold)}
+  .gallery img{width:84px; height:56px; object-fit:cover; object-position:top; border-radius:8px; border:1px solid var(--line2); cursor:pointer; transition:transform .2s, border-color .2s, box-shadow .2s}
+  .gallery img:hover,.gallery img.on{transform:translateY(-3px); border-color:var(--ember); box-shadow:0 0 18px -4px rgba(255,106,61,.7)}
+
+  /* gym reel: crossfading screenshots with slow push-in */
+  .reel{border-radius:14px; overflow:hidden; border:1px solid var(--line2); background:#0d0706; box-shadow:0 40px 90px -30px #000, 0 0 70px -30px rgba(255,200,40,.35)}
+  .reel .stage{position:relative; aspect-ratio:16/10; overflow:hidden; cursor:zoom-in}
+  .reel .stage img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transform:scale(1.08); transition:opacity 1.1s ease, transform 6s linear}
+  .reel .stage img.on{opacity:1; transform:scale(1)}
+  .reel .cap{position:absolute; left:14px; bottom:14px; z-index:2; background:rgba(8,5,4,.78); backdrop-filter:blur(6px); border:1px solid var(--line2); padding:6px 12px; border-radius:8px; font-size:13px; color:var(--cream)}
+  .reel .bar{height:3px; background:rgba(255,255,255,.06)}
+  .reel .bar span{display:block; height:100%; width:0; background:linear-gradient(90deg,#ffb300,#ffd21f); box-shadow:0 0 10px #ffd21f}
+  .reel .bar span.run{animation:fill 4.5s linear forwards}
+  .gym-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:18px}
+  .gym-tags span{font-size:11.5px; color:var(--muted); border:1px solid var(--line2); border-radius:999px; padding:4px 10px}
+  .spot .acts{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; align-items:center}
 
   /* ---------- concepts note ---------- */
-  .note{display:flex; gap:12px; align-items:flex-start; background:rgba(150,120,255,.07);
-    border:1px solid rgba(150,120,255,.25); border-radius:12px; padding:14px 18px; margin-top:22px; color:#cfc6f2; font-size:.92rem}
+  .note{display:flex; gap:12px; align-items:flex-start; background:rgba(255,192,138,.06); border:1px solid rgba(255,192,138,.22); border-radius:12px; padding:14px 18px; margin-top:22px; color:#f0d2bd; font-size:.92rem}
 
   /* ---------- start a project ---------- */
-  .project{background:linear-gradient(160deg,#0e241a,#07130d); border:1px solid var(--line2);
-    border-radius:22px; padding:34px; margin-top:34px}
+  .project{background:linear-gradient(160deg,#1f120e,#0d0807); border:1px solid var(--line2); border-radius:24px; padding:34px; margin-top:34px; position:relative; overflow:hidden}
+  .project::before{content:""; position:absolute; top:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--ember),transparent)}
   .picker{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px}
-  .pchip{cursor:pointer; user-select:none; border:1px solid var(--line2); border-radius:999px;
-    padding:10px 18px; font-size:14px; color:var(--muted); transition:all .18s; background:transparent}
-  .pchip:hover{color:var(--ink)}
-  .pchip.on{background:linear-gradient(135deg,var(--indigo),#3f58d6); color:#fff; border-color:transparent; box-shadow:0 8px 24px -10px rgba(90,116,240,.7)}
+  .pchip{cursor:pointer; user-select:none; border:1px solid var(--line2); border-radius:999px; padding:10px 18px; font-size:14px; color:var(--muted); transition:all .2s; background:transparent}
+  .pchip:hover{color:var(--ink); border-color:var(--ember)}
+  .pchip.on{background:var(--hot); color:#1d0a04; font-weight:600; border-color:transparent; box-shadow:0 8px 24px -10px rgba(255,106,61,.8)}
   .frow{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px}
   .field label{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-bottom:7px}
-  .field input,.field select,.field textarea{width:100%; background:#0a1020; border:1px solid var(--line2);
-    border-radius:10px; color:var(--ink); font-family:inherit; font-size:14px; padding:12px 14px; outline:none; transition:border-color .2s}
-  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--indigo)}
+  .field input,.field select,.field textarea{width:100%; background:#0e0807; border:1px solid var(--line2); border-radius:10px; color:var(--ink); font-family:inherit; font-size:15px; padding:12px 14px; outline:none; transition:border-color .2s, box-shadow .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ember); box-shadow:0 0 0 3px rgba(255,106,61,.18)}
   .field textarea{resize:vertical; min-height:92px}
   .field.full{grid-column:1/-1}
   .proj-actions{display:flex; gap:12px; align-items:center; margin-top:22px; flex-wrap:wrap}
   .selnote{color:var(--faint); font-size:13px}
 
   /* ---------- footer ---------- */
-  footer{position:relative; z-index:2; border-top:1px solid var(--line); margin-top:40px; padding:54px 0 40px}
+  footer{position:relative; z-index:2; border-top:1px solid var(--line); margin-top:40px; padding:64px 0 40px; overflow:hidden}
+  footer .huge{font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(3rem,13vw,10rem); line-height:.9; letter-spacing:-.04em; color:transparent; -webkit-text-stroke:1px rgba(255,150,100,.22); margin:0 0 40px; white-space:nowrap; user-select:none}
   .fgrid{display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; align-items:flex-start}
-  .fgrid h3{font-size:1.5rem; margin:0}
+  .fgrid h3{font-size:1.7rem; margin:0}
   .fgrid p{color:var(--muted); max-width:44ch; margin:10px 0 0; font-size:.95rem}
   .fcontact{display:flex; flex-direction:column; gap:10px}
-  .fcontact a{color:var(--muted); font-size:.95rem; display:inline-flex; gap:9px; align-items:center}
-  .fcontact a:hover{color:var(--gold-soft)}
+  .fcontact a{color:var(--muted); font-size:.95rem; display:inline-flex; gap:9px; align-items:center; transition:color .2s}
+  .fcontact a:hover{color:var(--peach)}
   .fbase{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:40px; padding-top:22px; border-top:1px solid var(--line); color:var(--faint); font-size:12.5px}
 
   /* ---------- lightbox ---------- */
-  .lb{position:fixed; inset:0; z-index:100; background:rgba(3,5,10,.92); display:none; align-items:center; justify-content:center; padding:30px}
-  .lb.open{display:flex}
-  .lb img{max-width:92vw; max-height:88vh; border-radius:10px; border:1px solid var(--line2)}
+  .lb{position:fixed; inset:0; z-index:100; background:rgba(6,3,2,.94); display:none; align-items:center; justify-content:center; padding:30px; backdrop-filter:blur(6px)}
+  .lb.open{display:flex; animation:fade .3s}
+  .lb img{max-width:92vw; max-height:88vh; border-radius:10px; border:1px solid var(--line2); box-shadow:0 0 80px -20px rgba(255,106,61,.5); animation:zoom .4s cubic-bezier(.2,.8,.2,1)}
   .lb .x{position:absolute; top:22px; right:26px; color:#fff; font-size:30px; cursor:pointer; opacity:.8}
 
   /* ---------- reveal ---------- */
-  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease}
-  .reveal.in{opacity:1; transform:none}
+  .reveal{opacity:0; transform:translateY(28px); filter:blur(6px); transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1), filter .9s ease}
+  .reveal.in{opacity:1; transform:none; filter:none}
+  .tiltable.reveal.in{transform:perspective(900px) rotateX(var(--tx,0)) rotateY(var(--ty,0)) translateY(var(--lift,0))}
+  .card.reveal.in,.svc.reveal.in{transition:opacity .9s ease, transform .25s ease, filter .9s ease, border-color .3s, box-shadow .3s}
+
+  @keyframes wordin{to{opacity:1; filter:blur(0); transform:none}}
+  @keyframes rise{to{opacity:1; transform:none}}
+  @keyframes letter{to{opacity:1; filter:blur(0)}}
+  @keyframes shine{to{background-position:-200% 0}}
+  @keyframes blink{50%{opacity:.35}}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
+  @keyframes leak1{to{transform:translate(140px,90px) scale(1.2)}}
+  @keyframes leak2{to{transform:translate(-160px,120px) scale(.85)}}
+  @keyframes leak3{to{transform:translate(-120px,-80px) scale(1.15)}}
+  @keyframes fill{to{width:100%}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes zoom{from{opacity:0; transform:scale(.94)}}
 
   /* ---------- responsive ---------- */
   @media(max-width:900px){
@@ -229,19 +268,30 @@
     .svc-grid{grid-template-columns:1fr}
     .work{grid-template-columns:1fr}
     .frow{grid-template-columns:1fr}
-    .bar{height:22px}
-    .mobile-open .navlinks{display:flex; position:absolute; top:68px; left:0; right:0; flex-direction:column;
-      gap:0; background:#0a0f1e; border-bottom:1px solid var(--line); padding:8px 24px 18px}
+    .spot{padding:20px}
+    .hero{padding-top:56px}
+    .mobile-open .navlinks{display:flex; position:absolute; top:68px; left:0; right:0; flex-direction:column; gap:0; background:#110a08; border-bottom:1px solid var(--line); padding:8px 24px 18px}
     .mobile-open .navlinks a{padding:12px 0; border-bottom:1px solid var(--line)}
     .mobile-open .navlinks .btn{margin-top:12px; justify-content:center}
   }
-  @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important; transition:none!important}
+    .hero h1 .w,.hero .seq,.reveal{opacity:1!important; filter:none!important; transform:none!important; letter-spacing:normal}
+    .hero-shot .tilt{transform:none!important}
+    .intro{display:none}
+  }
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="word"><span style="animation-delay:.05s">F</span><span style="animation-delay:.1s">I</span><span style="animation-delay:.15s">N</span><span style="animation-delay:.2s">O</span><span style="animation-delay:.25s">R</span><span style="animation-delay:.3s">A</span>&nbsp;<span style="animation-delay:.45s"><i>TECH</i></span></div>
+</div>
+<div class="progress" id="progress"></div>
+<canvas id="embers"></canvas>
+<div class="leaks"><span class="l1"></span><span class="l2"></span><span class="l3"></span></div>
 <div class="grain"></div>
+<div class="vignette"></div>
 
 <header class="nav" id="nav">
   <div class="wrap navbar">
@@ -250,20 +300,19 @@
         <svg viewBox="50 195 505 430" xmlns="http://www.w3.org/2000/svg" role="img">
           <defs>
             <linearGradient id="hgF" x1="0" y1="0" x2="0.35" y2="1">
-              <stop offset="0" stop-color="#63E6B4"/><stop offset="0.5" stop-color="#1FC08A"/><stop offset="1" stop-color="#0C5A3C"/>
+              <stop offset="0" stop-color="#FFC08A"/><stop offset="0.5" stop-color="#FF6A3D"/><stop offset="1" stop-color="#9E2A14"/>
             </linearGradient>
             <linearGradient id="hgR" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#5FE3AD"/><stop offset="1" stop-color="#0E7A52"/>
+              <stop offset="0" stop-color="#FFB27A"/><stop offset="1" stop-color="#C2361F"/>
             </linearGradient>
             <linearGradient id="hSh" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#ffffff" stop-opacity="0.32"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
             </linearGradient>
           </defs>
           <g transform="rotate(-20 300 410)">
-            <ellipse cx="300" cy="410" rx="255" ry="150" fill="none" stroke="url(#hgR)" stroke-width="15"
-                     stroke-linecap="round" stroke-dasharray="1040 300" stroke-dashoffset="150" opacity="0.95"/>
+            <ellipse cx="300" cy="410" rx="255" ry="150" fill="none" stroke="url(#hgR)" stroke-width="15" stroke-linecap="round" stroke-dasharray="1040 300" stroke-dashoffset="150" opacity="0.95"/>
           </g>
-          <g fill="#1FC08A">
+          <g fill="#FF6A3D">
             <rect x="150" y="205" width="22" height="22" rx="3" transform="rotate(-20 161 216)"/>
             <rect x="112" y="232" width="22" height="22" rx="3" transform="rotate(-20 123 243)" opacity="0.82"/>
             <rect x="150" y="250" width="22" height="22" rx="3" transform="rotate(-20 161 261)" opacity="0.66"/>
@@ -280,6 +329,7 @@
     </a>
     <nav class="navlinks">
       <a href="#services">Services</a>
+      <a href="#gym">Gym system</a>
       <a href="#work">Work</a>
       <a href="#concepts">Concepts</a>
       <a href="#start">Contact</a>
@@ -290,31 +340,34 @@
 </header>
 
 <a id="top"></a>
-<div class="bar"></div>
 
-<section class="hero">
+<section class="hero" id="hero">
   <div class="wrap">
-    <span class="eyebrow reveal"><span class="dot"></span> Software Studio · Building since day one</span>
-    <h1 class="reveal">We build the software that <em>runs</em> your business.</h1>
-    <p class="lead reveal">Finora Tech is a software studio crafting custom business software, custom-designed mobile &amp; desktop apps,
+    <span class="eyebrow seq" style="--d:.1s"><span class="dot"></span> Software Studio · Building since day one</span>
+    <h1><span class="w" style="--i:1">We</span> <span class="w" style="--i:2">build</span> <span class="w" style="--i:3">the</span> <span class="w" style="--i:4">software</span> <span class="w" style="--i:5">that</span> <em class="w" style="--i:6">runs</em> <span class="w" style="--i:7">your</span> <span class="w" style="--i:8">business.</span></h1>
+    <p class="lead seq" style="--d:.9s">Finora Tech is a software studio crafting custom business software, custom-designed mobile &amp; desktop apps,
       cinematic web, and automation — designed and built end-to-end, offline-first or in the cloud, and made to last.</p>
-    <div class="cta reveal">
+    <div class="cta seq" style="--d:1.1s">
       <a href="#work" class="btn btn-primary">Explore our work →</a>
       <a href="#start" class="btn btn-ghost">Start a project</a>
     </div>
-    <div class="hero-shot reveal">
+    <div class="hero-shot seq" style="--d:1.3s">
       <div class="shotglow"></div>
-      <div class="frame">
-        <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><b>Finora Tech — Billing &amp; Ledger</b></div>
-        <img src="assets/finora-dashboard.png" alt="Finora Tech billing software — dashboard" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.getAttribute('src').split('?')[0]+'?r='+Date.now();}else{var s=this.closest('.hero-shot'); if(s) s.style.display='none';}">
+      <div class="tilt">
+        <div class="frame">
+          <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><b>Finora Tech — Billing &amp; Ledger</b></div>
+          <img src="assets/finora-dashboard.png" alt="Finora Tech billing software — dashboard" onerror="var s=this.closest('.hero-shot'); if(s) s.style.display='none';">
+        </div>
       </div>
       <div class="cap">Finora Tech — our flagship billing &amp; ledger software</div>
     </div>
     <div class="hero-shot reveal">
       <div class="shotglow"></div>
-      <div class="frame">
-        <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><b>Finora Billing — Retail, POS &amp; FBR</b></div>
-        <a href="https://finora-billing-demo-testing.vercel.app/" target="_blank" rel="noopener" aria-label="Open the Finora Billing live demo"><img src="assets/finora-billing-dashboard.png" alt="Finora Billing retail, POS and FBR software — dashboard" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.getAttribute('src').split('?')[0]+'?r='+Date.now();}else{var s=this.closest('.hero-shot'); if(s) s.style.display='none';}"></a>
+      <div class="tilt">
+        <div class="frame">
+          <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><b>Finora Billing — Retail, POS &amp; FBR</b></div>
+          <a href="https://finora-billing-demo-testing.vercel.app/" target="_blank" rel="noopener" aria-label="Open the Finora Billing live demo"><img src="assets/finora-billing-dashboard.png" alt="Finora Billing retail, POS and FBR software — dashboard" onerror="var s=this.closest('.hero-shot'); if(s) s.style.display='none';"></a>
+        </div>
       </div>
       <div class="cap">Finora Billing — retail, POS, franchises &amp; FBR digital invoicing</div>
       <div class="demo-cta"><a href="https://finora-billing-demo-testing.vercel.app/" target="_blank" rel="noopener" class="btn btn-ghost">Try the live demo ↗</a></div>
@@ -322,11 +375,13 @@
   </div>
 </section>
 
-<section class="block" style="padding-top:20px">
+<div class="marquee" aria-hidden="true"><div class="track" id="marq"></div></div>
+
+<section class="block" style="padding-top:40px">
   <div class="wrap">
     <div class="stats reveal">
-      <div class="stat"><b>15+</b><span>Projects shipped</span></div>
-      <div class="stat"><b>4</b><span>Disciplines</span></div>
+      <div class="stat"><b data-count="15" data-suffix="+">15+</b><span>Projects shipped</span></div>
+      <div class="stat"><b data-count="4">4</b><span>Disciplines</span></div>
       <div class="stat"><b>Offline&nbsp;+&nbsp;Cloud</b><span>Deployment ready</span></div>
       <div class="stat"><b>End-to-end</b><span>Design → delivery</span></div>
     </div>
@@ -336,31 +391,31 @@
 <!-- SERVICES -->
 <section class="block" id="services">
   <div class="wrap">
-    <div class="shead reveal">
-      <div class="kicker">What we do</div>
-      <h2>Services built around your need.</h2>
-      <p>Pick what fits — each one maps to a real capability we've shipped. Tap “Add to inquiry” and tell us about your project below.</p>
+    <div class="shead">
+      <div class="kicker reveal">What we do</div>
+      <h2 class="reveal">Services built around <span class="grad">your need.</span></h2>
+      <p class="reveal">Pick what fits — each one maps to a real capability we've shipped. Tap “Add to inquiry” and tell us about your project below.</p>
     </div>
     <div class="svc-grid">
-      <div class="svc reveal"><div class="glow"></div>
+      <div class="svc reveal tiltable"><div class="glow"></div>
         <div class="num">01</div><h3>Custom Business Software</h3>
         <p>Billing, POS, ledgers, inventory and receivables — desktop or web, offline-first, built for real shops and offices.</p>
         <div class="chips"><span>Invoicing &amp; GST</span><span>Ledger &amp; receivables</span><span>POS</span><span>Inventory</span></div>
         <button class="pick" data-svc="Custom Business Software">+ Add to inquiry</button>
       </div>
-      <div class="svc reveal"><div class="glow"></div>
+      <div class="svc reveal tiltable"><div class="glow"></div>
         <div class="num">02</div><h3>Custom App Design &amp; Build</h3>
         <p>Mobile and desktop applications designed and built around your workflow — clean UI/UX, cross-platform, and made to feel effortless.</p>
         <div class="chips"><span>UI / UX design</span><span>Mobile (Flutter)</span><span>Desktop apps</span><span>Cross-platform</span></div>
         <button class="pick" data-svc="Custom App Design & Build">+ Add to inquiry</button>
       </div>
-      <div class="svc reveal"><div class="glow"></div>
+      <div class="svc reveal tiltable"><div class="glow"></div>
         <div class="num">03</div><h3>Web Design &amp; Development</h3>
         <p>Cinematic marketing sites, storefronts, dashboards and landing pages — fast, responsive and memorable.</p>
         <div class="chips"><span>Marketing sites</span><span>Storefronts</span><span>Dashboards</span><span>Landing pages</span></div>
         <button class="pick" data-svc="Web Design & Development">+ Add to inquiry</button>
       </div>
-      <div class="svc reveal"><div class="glow"></div>
+      <div class="svc reveal tiltable"><div class="glow"></div>
         <div class="num">04</div><h3>Automation &amp; Tools</h3>
         <p>WhatsApp reminders, bots, scrapers, video pipelines and desktop utilities that remove manual, repetitive work.</p>
         <div class="chips"><span>Messaging bots</span><span>Scrapers</span><span>Video tooling</span><span>Desktop apps</span></div>
@@ -370,22 +425,69 @@
   </div>
 </section>
 
-<!-- FLAGSHIP SPOTLIGHT -->
-<section class="block" style="padding-top:0">
+<!-- GYM SYSTEM (new) -->
+<section class="block" id="gym" style="padding-top:10px">
   <div class="wrap">
-    <div class="shead reveal">
-      <div class="kicker">Flagship product</div>
-      <h2>Finora Tech — Billing &amp; Ledger</h2>
+    <div class="shead">
+      <div class="kicker reveal">New build · Live demo</div>
+      <h2 class="reveal">Muscle World Gym — <span class="grad">gym management system.</span></h2>
+      <p class="reveal">Front-desk and owner software for a gym: members, renewals, personal training, supplement sales and 80&nbsp;mm thermal slips, with an owner dashboard that works on any phone.</p>
+    </div>
+    <div class="spot reveal">
+      <div>
+        <div class="reel" id="reel">
+          <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><b>Muscle World Gym — live demo</b></div>
+          <div class="stage" id="reelstage">
+            <img src="assets/gym-overview.jpg" alt="Owner overview: collections, expiring and expired members" data-cap="Owner overview" class="on">
+            <img src="assets/gym-reception.jpg" alt="Reception screen with a member selected" data-cap="Reception desk">
+            <img src="assets/gym-renew.jpg" alt="Renew membership dialog with live total" data-cap="Renewal with live total">
+            <img src="assets/gym-slip.jpg" alt="80mm thermal slip preview" data-cap="80 mm thermal slip">
+            <img src="assets/gym-report.jpg" alt="Monthly report" data-cap="Monthly report">
+            <img src="assets/gym-login.jpg" alt="Login screen" data-cap="Owner and trainer logins">
+            <span class="cap" id="reelcap">Owner overview</span>
+          </div>
+          <div class="bar"><span id="reelbar"></span></div>
+        </div>
+        <div class="gallery" id="reelthumbs"></div>
+      </div>
+      <div>
+        <div class="tag">MERN · Installable web app (PWA) · MongoDB Atlas</div>
+        <h3>Runs the front desk, even when the internet drops.</h3>
+        <p>Trainers admit, renew and sell from the reception PC; the owner sees every rupee and every expiring member from his phone. Built for a client gym and in active development.</p>
+        <ul>
+          <li>Reception keeps working offline and syncs when the connection is back</li>
+          <li>One-click 80 mm thermal slips, no print dialog</li>
+          <li>Renewals, personal training packages and supplement sales with stock</li>
+          <li>Owner dashboard: collections, expiring members, staff permissions</li>
+          <li>Monthly report, Excel export and full backups</li>
+          <li>Every change kept in a locked audit log</li>
+        </ul>
+        <div class="gym-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Thermal printing</span><span>Offline-first</span></div>
+        <div class="acts">
+          <a href="gym-demo/" target="_blank" rel="noopener" class="btn btn-primary">Launch the live demo ↗</a>
+          <span class="badge live">Live demo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAGSHIP SPOTLIGHT -->
+<section class="block" style="padding-top:10px">
+  <div class="wrap">
+    <div class="shead">
+      <div class="kicker reveal">Flagship product</div>
+      <h2 class="reveal">Finora Tech — <span class="grad">Billing &amp; Ledger.</span></h2>
     </div>
     <div class="spot reveal">
       <div>
         <video src="assets/finora-demo.mp4" controls muted playsinline poster="assets/finora-dashboard.png"></video>
         <div class="gallery">
-          <img src="assets/finora-dashboard.png" alt="Dashboard" data-full="assets/finora-dashboard.png" onerror="galleryErr(this)">
-          <img src="assets/finora-invoices.png" alt="Invoices" data-full="assets/finora-invoices.png" onerror="galleryErr(this)">
-          <img src="assets/finora-editor.png" alt="Invoice editor" data-full="assets/finora-editor.png" onerror="galleryErr(this)">
-          <img src="assets/finora-export.png" alt="Export" data-full="assets/finora-export.png" onerror="galleryErr(this)">
-          <img src="assets/finora-print.png" alt="Printed invoice" data-full="assets/finora-print.png" onerror="galleryErr(this)">
+          <img src="assets/finora-dashboard.png" alt="Dashboard" data-full="assets/finora-dashboard.png" onerror="this.style.display='none'">
+          <img src="assets/finora-invoices.png" alt="Invoices" data-full="assets/finora-invoices.png" onerror="this.style.display='none'">
+          <img src="assets/finora-editor.png" alt="Invoice editor" data-full="assets/finora-editor.png" onerror="this.style.display='none'">
+          <img src="assets/finora-export.png" alt="Export" data-full="assets/finora-export.png" onerror="this.style.display='none'">
+          <img src="assets/finora-print.png" alt="Printed invoice" data-full="assets/finora-print.png" onerror="this.style.display='none'">
         </div>
       </div>
       <div>
@@ -408,10 +510,10 @@
 <!-- WORK -->
 <section class="block" id="work" style="padding-top:40px">
   <div class="wrap">
-    <div class="shead reveal">
-      <div class="kicker">Selected work</div>
-      <h2>Things we've built &amp; shipped.</h2>
-      <p>A cross-section of delivered projects across our four disciplines. Most repositories are private — access available on request.</p>
+    <div class="shead">
+      <div class="kicker reveal">Selected work</div>
+      <h2 class="reveal">Things we've built <span class="grad">&amp; shipped.</span></h2>
+      <p class="reveal">A cross-section of delivered projects across our four disciplines. Most repositories are private — access available on request.</p>
     </div>
     <div class="filter reveal">
       <button class="active" data-f="all">All</button>
@@ -426,35 +528,35 @@
 <!-- CONCEPTS -->
 <section class="block" id="concepts" style="padding-top:20px">
   <div class="wrap">
-    <div class="shead reveal">
-      <div class="kicker">Concepts &amp; capabilities</div>
-      <h2>Where we can take you next.</h2>
-      <p>Concept pieces that show our range and the kinds of systems we can build.</p>
+    <div class="shead">
+      <div class="kicker reveal">Concepts &amp; capabilities</div>
+      <h2 class="reveal">Where we can <span class="grad">take you next.</span></h2>
+      <p class="reveal">Concept pieces that show our range and the kinds of systems we can build.</p>
     </div>
     <div class="note reveal">
       <span><b>Illustrative concepts, not client deliveries.</b> These are sample ideas showing the kind of work Finora Tech can take on — they are not past client projects.</span>
     </div>
     <div class="work" style="margin-top:22px">
-      <div class="card reveal"><span class="cat-accent" style="background:var(--indigo)"></span>
-        <div class="thumb gfx" style="background:linear-gradient(145deg,#12402c,#07130d)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">Restaurant POS &amp; KDS</span></div>
+      <div class="card reveal tiltable"><span class="cat-accent" style="background:var(--ember)"></span>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#4a1a0e,#120806)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">Restaurant POS &amp; KDS</span></div>
         <div class="body"><h3>Restaurant POS &amp; KDS</h3><p>Table orders, kitchen display screen, split bills and daily sales — a concept for restaurants &amp; cafés.</p>
           <div class="tags"><span>POS</span><span>Realtime</span><span>Printing</span></div>
           <div class="foot"><span class="badge concept">Concept</span></div></div>
       </div>
-      <div class="card reveal"><span class="cat-accent" style="background:var(--gold)"></span>
-        <div class="thumb gfx" style="background:linear-gradient(145deg,#0f3b3b,#07130d)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">Clinic Appointments &amp; Records</span></div>
+      <div class="card reveal tiltable"><span class="cat-accent" style="background:var(--peach)"></span>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#4a2a14,#120806)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">Clinic Appointments &amp; Records</span></div>
         <div class="body"><h3>Clinic Appointments &amp; Records</h3><p>Patient records, appointment scheduling and reminders for small clinics — a concept design.</p>
           <div class="tags"><span>Scheduling</span><span>Records</span><span>Reminders</span></div>
           <div class="foot"><span class="badge concept">Concept</span></div></div>
       </div>
-      <div class="card reveal"><span class="cat-accent" style="background:#3cc88c"></span>
-        <div class="thumb gfx" style="background:linear-gradient(145deg,#153a22,#07130d)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">Fleet &amp; Delivery Tracking</span></div>
+      <div class="card reveal tiltable"><span class="cat-accent" style="background:#ff8a4c"></span>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#3d1410,#120806)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">Fleet &amp; Delivery Tracking</span></div>
         <div class="body"><h3>Fleet &amp; Delivery Tracking</h3><p>Live driver locations, route history and delivery status dashboard — a logistics concept.</p>
           <div class="tags"><span>Dashboard</span><span>Maps</span><span>Live data</span></div>
           <div class="foot"><span class="badge concept">Concept</span></div></div>
       </div>
-      <div class="card reveal"><span class="cat-accent" style="background:#17c2c2"></span>
-        <div class="thumb gfx" style="background:linear-gradient(145deg,#103b30,#07130d)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">Inventory &amp; Barcode Suite</span></div>
+      <div class="card reveal tiltable"><span class="cat-accent" style="background:#ffd2b8"></span>
+        <div class="thumb gfx" style="background:linear-gradient(145deg,#452014,#120806)"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">Inventory &amp; Barcode Suite</span></div>
         <div class="body"><h3>Inventory &amp; Barcode Suite</h3><p>Stock levels, barcode scanning, purchase orders and low-stock alerts — a concept for wholesalers.</p>
           <div class="tags"><span>Barcode</span><span>Stock</span><span>Alerts</span></div>
           <div class="foot"><span class="badge concept">Concept</span></div></div>
@@ -466,11 +568,11 @@
 <!-- START A PROJECT -->
 <section class="block" id="start" style="padding-top:20px">
   <div class="wrap">
-    <div class="shead reveal">
-      <div class="kicker">Start a project</div>
-      <h2>Tell us what you need.</h2>
-      <p>Select the services that fit, add a few details, and we'll get back to you. No obligation.</p>
-      <p style="margin-top:10px; font-size:14px; color:var(--muted)">Prefer to talk directly? Email <a id="mail-link2" href="#" style="color:var(--indigo-soft)">finora.technologies1@gmail.com</a> or WhatsApp <a id="wa-link2" href="#" target="_blank" rel="noopener" style="color:var(--indigo-soft)">+92 327 2002981</a>.</p>
+    <div class="shead">
+      <div class="kicker reveal">Start a project</div>
+      <h2 class="reveal">Tell us <span class="grad">what you need.</span></h2>
+      <p class="reveal">Select the services that fit, add a few details, and we'll get back to you. No obligation.</p>
+      <p class="reveal" style="margin-top:10px; font-size:14px; color:var(--muted)">Prefer to talk directly? Email <a id="mail-link2" href="#" style="color:var(--ember2)">finora.technologies1@gmail.com</a> or WhatsApp <a id="wa-link2" href="#" target="_blank" rel="noopener" style="color:var(--ember2)">+92 327 2002981</a>.</p>
     </div>
     <div class="project reveal">
       <label style="font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint)">I'm interested in</label>
@@ -511,9 +613,10 @@
 
 <footer>
   <div class="wrap">
+    <p class="huge" aria-hidden="true">FINORA TECH</p>
     <div class="fgrid">
       <div>
-        <h3 class="serif">Let's build something that lasts.</h3>
+        <h3 class="serif">Let's build something <span class="grad">that lasts.</span></h3>
         <p>Finora Tech partners with businesses to design, build and ship software end-to-end — from a single tool to a full system.</p>
       </div>
       <div class="fcontact">
@@ -533,6 +636,20 @@
 <div class="lb" id="lb"><span class="x" id="lbx">✕</span><img id="lbimg" alt=""></div>
 
 <script>
+var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- intro curtain, then hero sequence ----
+(function(){
+  var intro = document.getElementById('intro');
+  function go(){ document.body.classList.add('go'); }
+  if(REDUCED || sessionStorageGet('finora-intro')){ intro.remove(); go(); return; }
+  sessionStorageSet('finora-intro','1');
+  setTimeout(function(){ intro.classList.add('open'); go(); }, 1150);
+  setTimeout(function(){ intro.remove(); }, 2300);
+})();
+function sessionStorageGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+function sessionStorageSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+
 // ---- config ----
 var CONTACT_EMAIL = "finora.technologies1@gmail.com";
 var CONTACT_PHONE_INTL = "923272002981"; // +92 327 2002981
@@ -543,87 +660,83 @@ document.getElementById('tel-link').href = "tel:+" + CONTACT_PHONE_INTL;
 var _m2=document.getElementById('mail-link2'); if(_m2) _m2.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Project inquiry — Finora Tech");
 var _w2=document.getElementById('wa-link2'); if(_w2) _w2.href = "https://wa.me/" + CONTACT_PHONE_INTL + "?text=" + encodeURIComponent("Hi Finora Tech, I'd like to discuss a project.");
 
+// ---- marquee ----
+(function(){
+  var words = ['Business software','Mobile apps','Desktop apps','Cinematic web','Automation','POS & billing','Gym management','Offline-first'];
+  var html = words.map(function(w,i){ return '<span class="'+(i%3===0?'f':'')+'">'+w+'</span><span class="s">✦</span>'; }).join('');
+  document.getElementById('marq').innerHTML = html + html;
+})();
+
 // ---- projects data ----
 var PROJECTS = [
+  {t:"Muscle World Gym — Management System", c:"biz", img:"assets/gym-overview.jpg", isNew:true,
+   d:"Gym front desk and owner dashboard: renewals, PT packages, supplement stock, offline mode and 80 mm thermal slips. Try the live demo.",
+   tags:["MERN","PWA","Thermal printing"], badge:"live", link:"gym-demo/"},
   {t:"Finora Tech — Billing & Ledger", c:"biz", img:"assets/finora-dashboard.png",
    d:"Offline Windows billing, ledger & receivables software shipped to a retail client. GST invoices, customer ledger, alerts, Excel/PDF export.",
    tags:["Python","PySide6","SQLite"], badge:"commercial"},
   {t:"Finora Billing — Retail, POS & FBR", c:"biz", img:"assets/finora-billing-dashboard.png",
    d:"Billing, stock and accounts for Pakistani shops and franchises: POS counter, weight billing, FBR digital invoicing with QR and Super Admin control over every franchise. Try the live demo.",
    tags:["POS","FBR e-invoicing","Multi-franchise"], badge:"live", link:"https://finora-billing-demo-testing.vercel.app/"},
-  {t:"GymFlow", c:"biz", icon:"🏋️", grad:"linear-gradient(145deg,#12402c,#07130d)", color:"#5fe3b4",
+  {t:"GymFlow", c:"biz", grad:"linear-gradient(145deg,#4a1a0e,#120806)",
    d:"Gym membership manager with automated WhatsApp fee reminders — members, plans, dues and messaging in one app.",
    tags:["Node.js","WhatsApp API","Flutter"], badge:"commercial"},
-  {t:"TDev Admin", c:"biz", icon:"🎮", grad:"linear-gradient(145deg,#0f3b3b,#07130d)", color:"#49d6c9",
+  {t:"TDev Admin", c:"biz", grad:"linear-gradient(145deg,#4a2a14,#120806)",
    d:"Management console for a gaming-center business — sessions, billing and daily operations.",
    tags:["Web","Dashboard"], badge:""},
-  {t:"Invoice Generator", c:"biz", icon:"🧾", grad:"linear-gradient(145deg,#153a22,#07130d)", color:"#8fe6b8",
+  {t:"Invoice Generator", c:"biz", grad:"linear-gradient(145deg,#3d1410,#120806)",
    d:"Lightweight invoicing tool for quick, clean invoices and records.",
    tags:["Desktop","PDF"], badge:""},
 
-  {t:"Rerun Thrift", c:"web", grad:"linear-gradient(145deg,#0f3b3b,#07130d)",
+  {t:"Rerun Thrift", c:"web", grad:"linear-gradient(145deg,#452014,#120806)",
    d:"Cinematic thrift/vintage storefront — animated film-grain canvas, one-of-one product rack, live drop countdown.",
    tags:["HTML/Canvas","Zero-dep"], badge:"live", link:"https://talhaasajjad.github.io/rerun-thrift/"},
-  {t:"TDev Cinematic Ad", c:"web", grad:"linear-gradient(145deg,#153a22,#07130d)",
+  {t:"TDev Cinematic Ad", c:"web", grad:"linear-gradient(145deg,#4a1a0e,#120806)",
    d:"Self-playing 18s cinematic brand spot — particle field, self-typing editor, kinetic type, logo reveal.",
    tags:["Canvas","Motion"], badge:"live", link:"https://talhaasajjad.github.io/tdev-cinematic-ad/"},
-  {t:"Hotel Website", c:"web", icon:"🏨", grad:"linear-gradient(145deg,#153a22,#07130d)", color:"#8fe6b8",
+  {t:"Hotel Website", c:"web", grad:"linear-gradient(145deg,#4a2a14,#120806)",
    d:"Hospitality marketing site — rooms, amenities and bookings with a clean, warm design.",
    tags:["Web","Responsive"], badge:""},
-  {t:"Portfolio Site", c:"web", icon:"💼", grad:"linear-gradient(145deg,#0f3b3b,#07130d)", color:"#49d6c9",
+  {t:"Portfolio Site", c:"web", grad:"linear-gradient(145deg,#3d1410,#120806)",
    d:"Filterable, themed personal portfolio showcasing engineering work.",
    tags:["HTML/CSS","GitHub Pages"], badge:"live", link:"https://talhaasajjad.github.io/portfolio/"},
 
-  {t:"Auto-Motion Clipper", c:"auto", icon:"✂️", grad:"linear-gradient(145deg,#0f3b3b,#07130d)", color:"#49d6c9",
+  {t:"Auto-Motion Clipper", c:"auto", grad:"linear-gradient(145deg,#452014,#120806)",
    d:"Turns long streams/VODs into ready-to-post vertical clips with facecam framing, captions and titles.",
    tags:["FFmpeg","Framing","Captions"], badge:""},
-  {t:"YT Downloader", c:"auto", icon:"⬇️", grad:"linear-gradient(145deg,#12402c,#07130d)", color:"#5fe3b4",
+  {t:"YT Downloader", c:"auto", grad:"linear-gradient(145deg,#4a1a0e,#120806)",
    d:"Bundled desktop downloader (yt-dlp + ffmpeg) with a clean GUI — one-click video/audio saving.",
    tags:["Python","yt-dlp"], badge:""},
-  {t:"CCTV Frame Inspector", c:"auto", icon:"🎞️", grad:"linear-gradient(145deg,#153a22,#07130d)", color:"#8fe6b8",
+  {t:"CCTV Frame Inspector", c:"auto", grad:"linear-gradient(145deg,#4a2a14,#120806)",
    d:"Desktop video tool for frame-by-frame inspection, timeline scrub and frame export — plus a frames→video converter.",
    tags:["Desktop","Video"], badge:""},
-  {t:"Auto Keyboard Clicker", c:"auto", icon:"⌨️", grad:"linear-gradient(145deg,#0f3b3b,#07130d)", color:"#49d6c9",
+  {t:"Auto Keyboard Clicker", c:"auto", grad:"linear-gradient(145deg,#3d1410,#120806)",
    d:"Automation utility for scheduled keypresses and repetitive input tasks.",
    tags:["Automation","Desktop"], badge:""}
 ];
 
-var catColor = {biz:"var(--indigo)", web:"var(--gold)", auto:"#17c2c2"};
-
-var kindLabels = {biz:"Business Software", web:"Web", auto:"Automation"};
-// Robust image loading: retry once (cache-bust), then degrade cleanly — never a broken icon.
-function imgRetry(img){
-  if(img.dataset.retried) return false;
-  img.dataset.retried = '1';
-  img.src = img.getAttribute('src').split('?')[0] + '?r=' + Date.now();
-  return true;
-}
-function imgFallback(img){              // project/hero cards -> fall back to name cover
-  if(imgRetry(img)) return;
+var catColor = {biz:"var(--ember)", web:"var(--peach)", auto:"#ff8a4c"};
+function imgFallback(img){
   var thumb = img.closest('.thumb'); if(!thumb) return;
   var name = img.getAttribute('data-name') || img.alt || '';
   thumb.classList.add('gfx');
-  thumb.style.background = 'linear-gradient(145deg,#12402c,#07130d)';
+  thumb.style.background = 'linear-gradient(145deg,#4a1a0e,#120806)';
   thumb.innerHTML = '<div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">'+name+'</span>';
 }
-function galleryErr(img){ if(imgRetry(img)) return; img.style.display = 'none'; }  // gallery thumb -> hide
 function cardHTML(p){
   var thumb = p.img
-    ? '<div class="thumb"><img src="'+p.img+'" alt="'+p.t+'" data-name="'+p.t+'" onerror="imgFallback(this)"></div>'
-    : '<div class="thumb gfx" style="background:'+p.grad+'">'
-        + '<div class="gfx-tex"></div><div class="gfx-sheen"></div>'
-        + '<span class="gfx-name">'+p.t+'</span>'
-      + '</div>';
+    ? '<div class="thumb"><img src="'+p.img+'" alt="'+p.t+'" data-name="'+p.t+'" loading="lazy" onerror="imgFallback(this)"></div>'
+    : '<div class="thumb gfx" style="background:'+p.grad+'"><div class="gfx-tex"></div><div class="gfx-sheen"></div><span class="gfx-name">'+p.t+'</span></div>';
   var badge = p.badge==="live" ? '<span class="badge live">Live</span>'
             : p.badge==="commercial" ? '<span class="badge commercial">Client</span>' : '<span></span>';
-  var link = p.link ? '<a class="link" href="'+p.link+'" target="_blank" rel="noopener">Visit ↗</a>' : '';
-  return '<div class="card reveal" data-c="'+p.c+'"><span class="cat-accent" style="background:'+catColor[p.c]+'"></span>'
+  var link = p.link ? '<a class="link" href="'+p.link+'" target="_blank" rel="noopener">'+(p.isNew?'Open demo ↗':'Visit ↗')+'</a>' : '';
+  return '<div class="card reveal tiltable'+(p.isNew?' new':'')+'" data-c="'+p.c+'"><span class="cat-accent" style="background:'+catColor[p.c]+'"></span>'
+    + (p.isNew?'<span class="ribbon">New</span>':'')
     + thumb
     + '<div class="body"><h3>'+p.t+'</h3><p>'+p.d+'</p>'
     + '<div class="tags">'+p.tags.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'
     + '<div class="foot">'+badge+link+'</div></div></div>';
 }
-
 var grid = document.getElementById('workgrid');
 grid.innerHTML = PROJECTS.map(cardHTML).join('');
 
@@ -635,6 +748,7 @@ document.querySelectorAll('.filter button').forEach(function(b){
     var f = b.dataset.f;
     document.querySelectorAll('#workgrid .card').forEach(function(c){
       c.style.display = (f==='all' || c.dataset.c===f) ? '' : 'none';
+      if(c.style.display===''){ c.classList.add('in'); }
     });
   });
 });
@@ -642,47 +756,30 @@ document.querySelectorAll('.filter button').forEach(function(b){
 // ---- service selection sync ----
 var selected = new Set();
 function renderSel(){
-  document.querySelectorAll('.pchip').forEach(function(ch){
-    ch.classList.toggle('on', selected.has(ch.dataset.svc));
-  });
+  document.querySelectorAll('.pchip').forEach(function(ch){ ch.classList.toggle('on', selected.has(ch.dataset.svc)); });
   var note = document.getElementById('selnote');
   note.textContent = selected.size ? ('Selected: ' + Array.from(selected).join(', ')) : 'No services selected yet.';
 }
 document.querySelectorAll('.pchip').forEach(function(ch){
-  ch.addEventListener('click', function(){
-    var s = ch.dataset.svc;
-    selected.has(s) ? selected.delete(s) : selected.add(s);
-    renderSel();
-  });
+  ch.addEventListener('click', function(){ var s = ch.dataset.svc; selected.has(s) ? selected.delete(s) : selected.add(s); renderSel(); });
 });
 document.querySelectorAll('.svc .pick').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    selected.add(btn.dataset.svc); renderSel();
-    document.getElementById('start').scrollIntoView({behavior:'smooth'});
-  });
+  btn.addEventListener('click', function(){ selected.add(btn.dataset.svc); renderSel(); document.getElementById('start').scrollIntoView({behavior:'smooth'}); });
 });
 
 // ---- inquiry: open the visitor's email app pre-filled to CONTACT_EMAIL ----
 var _sendBtn = document.getElementById('send');
 var _statusEl = document.getElementById('form-status');
-function setStatus(msg, ok){ _statusEl.style.display='block'; _statusEl.style.color = ok ? 'var(--indigo-soft)' : '#ff8a8a'; _statusEl.innerHTML = msg; }
-
+function setStatus(msg, ok){ _statusEl.style.display='block'; _statusEl.style.color = ok ? 'var(--peach)' : '#ff8a8a'; _statusEl.textContent = msg; }
 _sendBtn.addEventListener('click', function(){
-  var name=val('f-name'), email=val('f-email'), phone=val('f-phone'), co=val('f-co'),
-      budget=val('f-budget'), time=val('f-time'), msg=val('f-msg');
+  var name=val('f-name'), email=val('f-email'), phone=val('f-phone'), co=val('f-co'), budget=val('f-budget'), time=val('f-time'), msg=val('f-msg');
   var svcs = selected.size ? Array.from(selected).join(', ') : 'Not specified';
   if(!selected.size && !msg){ setStatus('Pick a service or add a few project details so we know how to help.', false); return; }
   var subject = 'Project inquiry — ' + (svcs.length>40 ? 'Finora Tech' : svcs);
-  var body =
-    'Hi Finora Tech team,\n\nI\'d like to discuss a project.\n\n' +
-    'Services of interest: ' + svcs + '\n' +
-    'Name: ' + (name||'—') + '\n' +
-    'Email: ' + (email||'—') + '\n' +
-    'Phone: ' + (phone||'—') + '\n' +
-    'Company: ' + (co||'—') + '\n' +
-    'Budget: ' + (budget||'Not sure yet') + '\n' +
-    'Timeline: ' + (time||'Flexible') + '\n\n' +
-    'Details:\n' + (msg||'—') + '\n';
+  var body = 'Hi Finora Tech team,\n\nI\'d like to discuss a project.\n\n' +
+    'Services of interest: ' + svcs + '\n' + 'Name: ' + (name||'—') + '\n' + 'Email: ' + (email||'—') + '\n' +
+    'Phone: ' + (phone||'—') + '\n' + 'Company: ' + (co||'—') + '\n' + 'Budget: ' + (budget||'Not sure yet') + '\n' +
+    'Timeline: ' + (time||'Flexible') + '\n\n' + 'Details:\n' + (msg||'—') + '\n';
   window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   setStatus('Opening your email app with the message ready — just press Send.', true);
 });
@@ -690,45 +787,99 @@ function val(id){ var el=document.getElementById(id); return (el && el.value || 
 
 // ---- lightbox ----
 var lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
-document.querySelectorAll('.gallery img').forEach(function(im){
-  im.addEventListener('click', function(){ lbimg.src=im.dataset.full; lb.classList.add('open'); });
-});
+function openLB(src){ lbimg.src=src; lb.classList.add('open'); }
+document.querySelectorAll('.gallery img[data-full]').forEach(function(im){ im.addEventListener('click', function(){ openLB(im.dataset.full); }); });
 document.getElementById('lbx').addEventListener('click', function(){lb.classList.remove('open')});
 lb.addEventListener('click', function(e){ if(e.target===lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') lb.classList.remove('open'); });
+
+// ---- gym reel: crossfade + push-in, thumbnails ----
+(function(){
+  var stage=document.getElementById('reelstage'), slides=[].slice.call(stage.querySelectorAll('img')), cap=document.getElementById('reelcap'),
+      bar=document.getElementById('reelbar'), thumbs=document.getElementById('reelthumbs'), cur=0, timer=null, visible=false;
+  thumbs.innerHTML = slides.map(function(s,i){ return '<img src="'+s.getAttribute('src')+'" alt="'+s.alt+'" data-i="'+i+'"'+(i===0?' class="on"':'')+'>'; }).join('');
+  function show(i){
+    slides[cur].classList.remove('on'); thumbs.children[cur].classList.remove('on');
+    cur=(i+slides.length)%slides.length;
+    slides[cur].classList.add('on'); thumbs.children[cur].classList.add('on'); cap.textContent=slides[cur].dataset.cap;
+    bar.classList.remove('run'); void bar.offsetWidth; if(!REDUCED && visible) bar.classList.add('run');
+  }
+  function loop(){ clearInterval(timer); if(REDUCED) return; timer=setInterval(function(){ if(visible) show(cur+1); }, 4500); }
+  thumbs.addEventListener('click', function(e){ var t=e.target.closest('img'); if(!t) return; show(+t.dataset.i); loop(); });
+  stage.addEventListener('click', function(){ openLB(slides[cur].getAttribute('src')); });
+  new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible){ bar.classList.remove('run'); void bar.offsetWidth; if(!REDUCED) bar.classList.add('run'); } },{threshold:.3}).observe(stage);
+  loop();
+})();
 
 // ---- mobile nav ----
-document.getElementById('hamb').addEventListener('click', function(){
-  document.body.classList.toggle('mobile-open');
-});
-document.querySelectorAll('.navlinks a').forEach(function(a){
-  a.addEventListener('click', function(){ document.body.classList.remove('mobile-open'); });
-});
+document.getElementById('hamb').addEventListener('click', function(){ document.body.classList.toggle('mobile-open'); });
+document.querySelectorAll('.navlinks a').forEach(function(a){ a.addEventListener('click', function(){ document.body.classList.remove('mobile-open'); }); });
 
-// ---- reveal on scroll ----
+// ---- reveal on scroll + count-up ----
 var io = new IntersectionObserver(function(entries){
-  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-},{threshold:.12});
-function observeReveals(){ document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el)}); }
-observeReveals();
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); countIn(e.target); } });
+},{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+function countIn(root){
+  root.querySelectorAll && root.querySelectorAll('[data-count]').forEach(function(el){
+    var n=+el.dataset.count, suf=el.dataset.suffix||'', t0=null;
+    if(REDUCED){ el.textContent=n+suf; return; }
+    function f(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/1200); el.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf; if(k<1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  });
+}
 
-// ---- starfield canvas ----
+// ---- scroll: progress bar + hero screenshots flatten as they arrive ----
 (function(){
-  var c=document.getElementById('stars'), x=c.getContext('2d'), w,h,stars,DPR=Math.min(window.devicePixelRatio||1,2);
+  var prog=document.getElementById('progress'), tilts=[].slice.call(document.querySelectorAll('.hero-shot .tilt')), ticking=false;
+  function upd(){
+    ticking=false;
+    var h=document.documentElement.scrollHeight-innerHeight; prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    if(REDUCED) return;
+    tilts.forEach(function(t){
+      var r=t.getBoundingClientRect(), k=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.75)));
+      t.style.setProperty('--rx',(16*(1-k)).toFixed(2)+'deg'); t.style.setProperty('--sc',(0.94+0.06*k).toFixed(3));
+    });
+  }
+  addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(upd); } }, {passive:true});
+  addEventListener('resize', upd); upd();
+})();
+
+// ---- hero spotlight follows the cursor; cards tilt toward it ----
+(function(){
+  if(REDUCED || !matchMedia('(hover: hover)').matches) return;
+  var hero=document.getElementById('hero');
+  hero.addEventListener('pointermove', function(e){ var r=hero.getBoundingClientRect(); hero.style.setProperty('--mx',(e.clientX-r.left)+'px'); hero.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+  document.addEventListener('pointermove', function(e){
+    var c=e.target.closest && e.target.closest('.tiltable'); if(!c) return;
+    var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--ty',((x-.5)*7).toFixed(2)+'deg'); c.style.setProperty('--tx',((.5-y)*7).toFixed(2)+'deg');
+    c.style.setProperty('--gx',(x*100)+'%'); c.style.setProperty('--gy',(y*100)+'%');
+  });
+  document.addEventListener('pointerout', function(e){
+    var c=e.target.closest && e.target.closest('.tiltable'); if(!c || (e.relatedTarget && c.contains(e.relatedTarget))) return;
+    c.style.setProperty('--tx','0deg'); c.style.setProperty('--ty','0deg');
+  });
+})();
+
+// ---- embers canvas ----
+(function(){
+  var c=document.getElementById('embers'), x=c.getContext('2d'), w,h,ps,DPR=Math.min(window.devicePixelRatio||1,2);
+  function spawn(p,init){ p.x=Math.random()*w; p.y=init?Math.random()*h:h+10*DPR; p.vy=-(Math.random()*.7+.25)*DPR; p.s=(Math.random()*1.8+.5)*DPR; p.ph=Math.random()*6.28; p.hue=12+Math.random()*28; p.l=55+Math.random()*15; return p; }
   function resize(){ w=c.width=innerWidth*DPR; h=c.height=innerHeight*DPR; c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px';
-    var n=Math.min(130, Math.floor(innerWidth/11));
-    stars=[]; for(var i=0;i<n;i++){ stars.push({x:Math.random()*w,y:Math.random()*h,z:Math.random()*.8+.2,s:Math.random()*1.4+.3}); }
-  }
-  function tick(){
-    x.clearRect(0,0,w,h);
-    for(var i=0;i<stars.length;i++){ var st=stars[i];
-      st.y += st.z*0.25*DPR; if(st.y>h){ st.y=0; st.x=Math.random()*w; }
-      x.globalAlpha = st.z*0.7;
-      x.fillStyle = i%7===0 ? 'rgba(216,195,138,.9)' : 'rgba(120,230,190,.85)';
-      x.beginPath(); x.arc(st.x,st.y,st.s*DPR,0,6.283); x.fill();
+    var n=Math.min(110, Math.floor(innerWidth/12)); ps=[]; for(var i=0;i<n;i++) ps.push(spawn({},true)); }
+  function draw(t){
+    x.clearRect(0,0,w,h); x.globalCompositeOperation='lighter';
+    for(var i=0;i<ps.length;i++){ var p=ps[i];
+      if(!REDUCED){ p.y+=p.vy; p.x+=Math.sin(t/1400+p.ph)*.35*DPR; if(p.y<-10) spawn(p,false); }
+      var fl=.45+.4*Math.sin(t/240+p.ph*3), a=Math.max(0,Math.min(1,p.y/h))*fl;
+      var g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.s*4); g.addColorStop(0,'hsla('+p.hue+',100%,'+p.l+'%,'+a+')'); g.addColorStop(1,'hsla('+p.hue+',100%,50%,0)');
+      x.fillStyle=g; x.beginPath(); x.arc(p.x,p.y,p.s*4,0,6.283); x.fill();
     }
-    requestAnimationFrame(tick);
+    x.globalCompositeOperation='source-over';
+    if(!REDUCED) requestAnimationFrame(draw);
   }
-  resize(); tick(); addEventListener('resize', resize);
+  resize(); requestAnimationFrame(draw); addEventListener('resize', resize);
 })();
 </script>
 </body>
